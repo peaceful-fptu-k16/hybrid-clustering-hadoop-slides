@@ -71,7 +71,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MonthUnionHashMap25D"
         component={MonthUnionHashMap25D}
-        durationInFrames={300}
+        durationInFrames={240}
         fps={30}
         width={1180}
         height={335}

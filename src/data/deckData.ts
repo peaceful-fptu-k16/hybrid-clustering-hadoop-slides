@@ -13,27 +13,28 @@ export interface SlideMeta {
   speakerNotes: string;
 }
 
+/* Used exclusively in the private /presenter console */
 export const TEAM_MEMBERS = [
   {
     name: 'Nguyễn Thanh Bình',
     tag: 'Slide 01–05',
     role: 'Mở đầu, Bài toán & Cơ sở lý thuyết',
     badge: 'Phần 1–3',
-    accent: '#FB923C',
+    accent: '#EA580C',
   },
   {
     name: 'Nguyễn Huy Quang',
     tag: 'Slide 06–09',
     role: 'Dữ liệu NCDC, Hệ thống Hadoop & Thuật toán Lai',
     badge: 'Phần 4–6',
-    accent: '#38BDF8',
+    accent: '#0284C7',
   },
   {
     name: 'Hà Quốc Việt',
     tag: 'Slide 10–14',
     role: 'Thực nghiệm, Kiểm toán số liệu & Kết luận',
     badge: 'Phần 7–9',
-    accent: '#34D399',
+    accent: '#059669',
   },
 ] as const;
 
@@ -62,7 +63,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Xin chào Thầy/Cô và các bạn. Hôm nay nhóm gồm Nguyễn Thanh Bình, Nguyễn Huy Quang và Hà Quốc Việt trình bày phân tích & phản biện chi tiết bài báo "A Novel Clustering Technique for Efficient Clustering of Big Data in Hadoop Ecosystem" (Kumar & Singh, 2019) theo khung 9 phần học thuật.',
+      'Xin chào Thầy/Cô và các bạn. Hôm nay nhóm trình bày phân tích & phản biện chi tiết bài báo "A Novel Clustering Technique for Efficient Clustering of Big Data in Hadoop Ecosystem" (Kumar & Singh, 2019) theo khung 9 phần học thuật.',
   },
   {
     id: 2,
@@ -94,20 +95,20 @@ export const SLIDES: SlideMeta[] = [
     slug: 'theory-kmeans',
     section: '3. Related Theory (1/2)',
     title: 'Cơ sở Lý thuyết: Thuật toán k-means',
-    subtitle: 'Hội tụ Lloyd (Fig. 1), phân vùng Voronoi & phản biện định nghĩa',
+    subtitle: 'Mô phỏng 4 bước Lloyd (Fig. 1), phân vùng Voronoi & phản biện định nghĩa',
     durationSec: 65,
     theme: 'cyan',
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Slide minh họa mô phỏng Lloyd k-means hội tụ về 2 tâm (0,0) và (1,1) như Hình 1. Đồng thời chỉ ra 2 lỗi lý thuyết quan trọng trong bản gốc: lỗi gõ nhầm "same cluster groups are very different" ở Mục 2 và nhận định sai rằng k-means chuẩn để sót điểm ngoài cụm.',
+      'Slide minh họa chi tiết từng bước Lloyd k-means hội tụ về 2 tâm (0,0) và (1,1) như Hình 1. Đồng thời chỉ ra 2 lỗi lý thuyết quan trọng trong bản gốc: lỗi gõ nhầm "same cluster groups are very different" ở Mục 2 và nhận định sai rằng k-means chuẩn để sót điểm ngoài cụm.',
   },
   {
     id: 5,
     slug: 'theory-hierarchical',
     section: '3. Related Theory (2/2)',
     title: 'Cơ sở Lý thuyết: Phân cụm Phân cấp',
-    subtitle: 'Dendrogram Agglomerative O(n²) vs Divisive & dấu vết trích dẫn',
+    subtitle: 'Mô phỏng 4 bước Dendrogram Agglomerative O(n²) vs Divisive & dấu vết trích dẫn',
     durationSec: 60,
     theme: 'emerald',
     presenterIndex: 0,
@@ -145,7 +146,7 @@ export const SLIDES: SlideMeta[] = [
     slug: 'system-mapreduce',
     section: '5. System',
     title: 'Kiến trúc Hệ thống Hadoop MapReduce',
-    subtitle: 'Luồng Mapper → Shuffle → Reducer & đối chứng Fig. 3 ↔ Fig. 4',
+    subtitle: 'Luồng 5 pha Mapper → Shuffle → Reducer & đối chứng Fig. 3 ↔ Fig. 4',
     durationSec: 70,
     theme: 'cyan',
     presenterIndex: 1,
@@ -225,14 +226,14 @@ export const SLIDES: SlideMeta[] = [
     theme: 'violet',
     presenterIndex: 2,
     speakerNotes:
-      'Xin cảm ơn Thầy/Cô và các bạn đã lắng nghe phần trình bày của Nguyễn Thanh Bình, Nguyễn Huy Quang và Hà Quốc Việt. Nhóm sẵn sàng trao đổi và giải đáp các câu hỏi thảo luận.',
+      'Xin cảm ơn Thầy/Cô và các bạn đã lắng nghe phần trình bày của nhóm. Nhóm sẵn sàng trao đổi và giải đáp các câu hỏi thảo luận.',
   },
 ];
 
 export const BENCHMARK_METRICS = [
   {
     algorithm: 'k-means',
-    color: '#38BDF8',
+    color: '#0284C7',
     tpRate: '1.00',
     fpRate: '0.037',
     precision: 0.41,
@@ -244,7 +245,7 @@ export const BENCHMARK_METRICS = [
   },
   {
     algorithm: 'Hierarchical',
-    color: '#34D399',
+    color: '#059669',
     tpRate: '0.901',
     fpRate: '0.072',
     precision: 0.66,
@@ -256,7 +257,7 @@ export const BENCHMARK_METRICS = [
   },
   {
     algorithm: 'Hybrid (Đề xuất)',
-    color: '#FB923C',
+    color: '#EA580C',
     tpRate: '1.2',
     fpRate: '0.027',
     precision: 0.99,

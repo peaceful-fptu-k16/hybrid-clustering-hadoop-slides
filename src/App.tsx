@@ -16,24 +16,18 @@ import {
 const slideVariants = {
   enter: (dir: number) => ({
     opacity: 0,
-    x: dir >= 0 ? 72 : -72,
-    rotateY: dir >= 0 ? 5 : -5,
-    scale: 0.96,
-    filter: 'blur(8px)',
+    x: dir >= 0 ? 56 : -56,
+    scale: 0.975,
   }),
   center: {
     opacity: 1,
     x: 0,
-    rotateY: 0,
     scale: 1,
-    filter: 'blur(0px)',
   },
   exit: (dir: number) => ({
     opacity: 0,
-    x: dir >= 0 ? -72 : 72,
-    rotateY: dir >= 0 ? -5 : 5,
-    scale: 0.95,
-    filter: 'blur(8px)',
+    x: dir >= 0 ? -56 : 56,
+    scale: 0.975,
   }),
 };
 
@@ -63,7 +57,7 @@ const AudienceDeck: React.FC = () => {
 
   const [currentIndex, setCurrentIndex] = useState(initialIndex);
   const [direction, setDirection] = useState(1);
-  const [isPlaying, setIsPlaying] = useState<boolean>(() => initialSaved?.isPlaying ?? true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(true);
   const [slide8Tab, setSlide8Tab] = useState<'dataflow' | 'audit'>(
     () => initialSaved?.slide8Tab ?? 'dataflow'
   );
@@ -221,9 +215,9 @@ const AudienceDeck: React.FC = () => {
   }, [goNext, goPrev, selectSlide, handleTogglePlay, totalSlides]);
 
   return (
-    <div className="relative h-screen w-screen select-none overflow-hidden bg-[#03060C]">
+    <div className="relative h-screen w-screen select-none overflow-hidden bg-[#E7EDF6]">
       <SlideStage>
-        <div className="relative h-full w-full overflow-hidden" style={{ perspective: 1600 }}>
+        <div className="relative h-full w-full overflow-hidden">
           <AnimatePresence initial={false} custom={direction} mode="sync">
             <motion.div
               key={currentSlide.id}
@@ -232,9 +226,8 @@ const AudienceDeck: React.FC = () => {
               initial="enter"
               animate="center"
               exit="exit"
-              transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+              transition={{ duration: 0.36, ease: [0.16, 1, 0.3, 1] }}
               className="absolute inset-0 h-full w-full"
-              style={{ transformStyle: 'preserve-3d' }}
             >
               <SlideContent
                 slideIndex={currentIndex}

@@ -3,134 +3,118 @@ import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
 export const BigDataBottleneck25D: React.FC = () => {
   const frame = useCurrentFrame();
-  const loop = frame % 240;
 
-  const waveProgress = interpolate(loop, [0, 120], [0, 1], { extrapolateRight: 'clamp' });
-  const shake = Math.sin(loop * 0.55) * 2.5;
-  const packetTravel = (loop % 60) / 60;
+  const barGrowth = interpolate(frame, [0, 85], [0.22, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const rdbmsReveal = interpolate(frame, [15, 95], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const hdfsProgress = interpolate(frame, [25, 145], [0.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   const tiers = [
-    { label: 'GB', sub: 'RDBMS OK', x: 52, h: 42, col: '#38BDF8' },
-    { label: 'TB', sub: 'Chậm dần', x: 122, h: 86, col: '#818CF8' },
-    { label: 'PB', sub: 'Nghẽn I/O', x: 192, h: 138, col: '#FBBF24' },
-    { label: 'ZB', sub: 'Quá tải', x: 262, h: 192, col: '#FB7185' },
+    { label: 'GB', sub: 'RDBMS OK', x: 52, h: 42, col: '#0284C7', bg: '#E0F2FE' },
+    { label: 'TB', sub: 'Chậm dần', x: 122, h: 86, col: '#4F46E5', bg: '#E0E7FF' },
+    { label: 'PB', sub: 'Nghẽn I/O', x: 192, h: 138, col: '#D97706', bg: '#FEF3C7' },
+    { label: 'ZB', sub: 'Quá tải', x: 262, h: 192, col: '#E11D48', bg: '#FFE4E6' },
   ];
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: 'transparent',
+        backgroundColor: '#FFFFFF',
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
       <svg viewBox="0 0 1180 335" width="100%" height="100%">
-        <defs>
-          <linearGradient id="hdfsGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#38BDF8" />
-            <stop offset="100%" stopColor="#34D399" />
-          </linearGradient>
-        </defs>
-
-        {/* Left Panel: Exponential Growth & RDBMS Crash */}
-        <rect x="24" y="18" width="510" height="298" rx="18" fill="rgba(12,20,38,0.84)" stroke="rgba(251,113,133,0.32)" />
-        <text x="48" y="48" fill="#FDA4AF" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-          NGHẼN CỔ CHAI: RDBMS TRUYỀN THỐNG ĐƠN NÚT
+        {/* Left Panel: Exponential Scale & RDBMS Bottleneck */}
+        <rect x="20" y="16" width="514" height="302" rx="18" fill="#FFF8F8" stroke="#FECDD3" strokeWidth="1.5" />
+        <text x="44" y="46" fill="#BE123C" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          NGHẼN CỔ CHAI: RDBMS ĐƠN NÚT KHI DỮ LIỆU TĂNG BẬC MŨ
         </text>
 
         {tiers.map((t, idx) => {
-          const barH = t.h * Math.min(1, waveProgress * 1.45 - idx * 0.14 + 0.15);
-          const safeH = Math.max(12, barH);
+          const factor = interpolate(barGrowth, [idx * 0.14, Math.min(1, idx * 0.14 + 0.52)], [0, 1], {
+            extrapolateLeft: 'clamp',
+            extrapolateRight: 'clamp',
+          });
+          const safeH = Math.max(12, t.h * factor);
           const yTop = 258 - safeH;
           return (
             <g key={t.label}>
-              <rect
-                x={t.x}
-                y={yTop}
-                width="48"
-                height={safeH}
-                rx="8"
-                fill={t.col}
-                fillOpacity="0.22"
-                stroke={t.col}
-                strokeWidth="2"
-              />
-              <text x={t.x + 24} y="278" textAnchor="middle" fill="#F8FAFC" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+              <rect x={t.x} y={yTop} width="48" height={safeH} rx="8" fill={t.bg} stroke={t.col} strokeWidth="2" />
+              <text x={t.x + 24} y="279" textAnchor="middle" fill="#0F172A" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
                 {t.label}
               </text>
-              <text x={t.x + 24} y="296" textAnchor="middle" fill="#94A3B8" fontSize="10.5" fontWeight="600">
+              <text x={t.x + 24} y="297" textAnchor="middle" fill="#475569" fontSize="10.5" fontWeight="600">
                 {t.sub}
               </text>
             </g>
           );
         })}
 
-        {/* Overloaded RDBMS Node */}
-        <g transform={`translate(${365 + shake}, 115)`}>
-          <rect x="0" y="0" width="142" height="122" rx="16" fill="rgba(46,13,24,0.9)" stroke="#FB7185" strokeWidth="2.2" />
-          <text x="71" y="36" textAnchor="middle" fill="#FDA4AF" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        {/* RDBMS Alert Card (Settled, no shake) */}
+        <g transform="translate(366, 114)" opacity={rdbmsReveal}>
+          <rect x="0" y="0" width="144" height="126" rx="16" fill="#FFFFFF" stroke="#FB7185" strokeWidth="2" />
+          <text x="72" y="36" textAnchor="middle" fill="#BE123C" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             RDBMS NODE
           </text>
-          <text x="71" y="64" textAnchor="middle" fill="#FB7185" fontSize="22" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          <text x="72" y="66" textAnchor="middle" fill="#E11D48" fontSize="22" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             99% I/O
           </text>
-          <rect x="20" y="82" width="102" height="24" rx="12" fill="rgba(251,113,133,0.2)" />
-          <text x="71" y="98" textAnchor="middle" fill="#FECDD3" fontSize="11" fontWeight="700">
+          <rect x="18" y="84" width="108" height="24" rx="12" fill="#FFE4E6" />
+          <text x="72" y="100" textAnchor="middle" fill="#BE123C" fontSize="11" fontWeight="700">
             Timeout / Spill
           </text>
         </g>
 
         {/* Center Bridge */}
-        <g transform="translate(550, 140)">
-          <rect x="0" y="0" width="90" height="54" rx="14" fill="rgba(251,146,60,0.16)" stroke="#FB923C" strokeWidth="2" />
-          <text x="45" y="24" textAnchor="middle" fill="#FDBA74" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        <g transform="translate(548, 140)" opacity={rdbmsReveal}>
+          <rect x="0" y="0" width="92" height="54" rx="14" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
+          <text x="46" y="23" textAnchor="middle" fill="#C2410C" fontSize="10.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             CHUYỂN DỊCH
           </text>
-          <text x="45" y="42" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="800">
+          <text x="46" y="42" textAnchor="middle" fill="#EA580C" fontSize="12.5" fontWeight="800">
             HADOOP →
           </text>
         </g>
 
-        {/* Right Panel: Distributed Hadoop + Hybrid Cluster */}
-        <rect x="656" y="18" width="500" height="298" rx="18" fill="rgba(9,24,42,0.86)" stroke="rgba(56,189,248,0.34)" />
-        <text x="680" y="48" fill="#7DD3FC" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-          HỆ SINH THÁI HADOOP: HDFS + MAPREDUCE LAI HÓA
+        {/* Right Panel: Hadoop Distributed Flow */}
+        <rect x="654" y="16" width="504" height="302" rx="18" fill="#F8FBFF" stroke="#BAE6FD" strokeWidth="1.5" />
+        <text x="678" y="46" fill="#0369A1" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          GIẢI PHÁP HADOOP: CHIA BLOCK HDFS + PHÂN CỤM LAI
         </text>
 
-        {/* 4 Parallel Worker Nodes */}
         {[0, 1, 2, 3].map((nodeIdx) => {
           const ny = 76 + nodeIdx * 56;
-          const px = 785 + packetTravel * 195;
+          const lineLen = 205 * hdfsProgress;
+          const dotX = 784 + 198 * hdfsProgress;
           return (
-            <g key={nodeIdx}>
-              <rect x="680" y={ny} width="102" height="42" rx="10" fill="rgba(56,189,248,0.12)" stroke="rgba(56,189,248,0.45)" />
-              <text x="731" y={ny + 25} textAnchor="middle" fill="#E0F2FE" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="700">
+            <g key={nodeIdx} opacity={Math.min(1, hdfsProgress * 2.2)}>
+              <rect x="678" y={ny} width="106" height="42" rx="10" fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.5" />
+              <text x="731" y={ny + 25} textAnchor="middle" fill="#0369A1" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="700">
                 Block #{nodeIdx + 1}
               </text>
-
-              <line x1="782" y1={ny + 21} x2="990" y2={ny + 21} stroke="rgba(52,211,153,0.3)" strokeWidth="2.5" />
-              <circle cx={px} cy={ny + 21} r="5.5" fill={nodeIdx % 2 === 0 ? '#38BDF8' : '#34D399'} />
+              <line x1="784" y1={ny + 21} x2={784 + lineLen} y2={ny + 21} stroke={nodeIdx % 2 === 0 ? '#0284C7' : '#059669'} strokeWidth="2.5" />
+              <circle cx={dotX} cy={ny + 21} r="5" fill={nodeIdx % 2 === 0 ? '#0284C7' : '#059669'} />
             </g>
           );
         })}
 
-        {/* Hybrid Aggregator Box */}
-        <g transform="translate(992, 92)">
-          <rect x="0" y="0" width="142" height="190" rx="16" fill="rgba(44,20,10,0.88)" stroke="#FB923C" strokeWidth="2" />
-          <text x="71" y="34" textAnchor="middle" fill="#FDBA74" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        {/* Settled Hybrid Box */}
+        <g transform="translate(994, 90)" opacity={Math.max(0.25, hdfsProgress)}>
+          <rect x="0" y="0" width="144" height="192" rx="16" fill="#FFFFFF" stroke="#FB923C" strokeWidth="2" />
+          <text x="72" y="34" textAnchor="middle" fill="#C2410C" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             HYBRID ENGINE
           </text>
-          <rect x="16" y="50" width="110" height="34" rx="8" fill="rgba(56,189,248,0.16)" stroke="rgba(56,189,248,0.45)" />
-          <text x="71" y="71" textAnchor="middle" fill="#BAE6FD" fontSize="11.5" fontWeight="700">
+          <rect x="16" y="50" width="112" height="34" rx="8" fill="#F0F9FF" stroke="#BAE6FD" />
+          <text x="72" y="71" textAnchor="middle" fill="#0369A1" fontSize="11.5" fontWeight="700">
             k-means O(nkt)
           </text>
-          <text x="71" y="102" textAnchor="middle" fill="#FB923C" fontSize="15" fontWeight="800">
+          <text x="72" y="102" textAnchor="middle" fill="#EA580C" fontSize="15" fontWeight="800">
             +
           </text>
-          <rect x="16" y="114" width="110" height="34" rx="8" fill="rgba(52,211,153,0.16)" stroke="rgba(52,211,153,0.45)" />
-          <text x="71" y="135" textAnchor="middle" fill="#A7F3D0" fontSize="11.5" fontWeight="700">
+          <rect x="16" y="114" width="112" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
+          <text x="72" y="135" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="700">
             Hierarchical
           </text>
-          <text x="71" y="173" textAnchor="middle" fill="#E2E8F0" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="700">
+          <text x="72" y="174" textAnchor="middle" fill="#0F172A" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             F₁ = 0.90
           </text>
         </g>

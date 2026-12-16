@@ -4,16 +4,17 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: {
-          bg: '#03060C',
-          canvas: '#060913',
-          surface: '#0B1224',
-          ember: '#FB923C',
-          cyan: '#38BDF8',
-          emerald: '#34D399',
-          crimson: '#FB7185',
-          violet: '#A78BFA',
-          amber: '#FBBF24',
+        porcelain: {
+          bg: '#E8EEF6',
+          canvas: '#FAFBFD',
+          surface: '#FFFFFF',
+          cobalt: '#0284C7',
+          terracotta: '#EA580C',
+          jade: '#059669',
+          rose: '#E11D48',
+          amethyst: '#7C3AED',
+          indigo: '#4F46E5',
+          amber: '#D97706',
         },
       },
       fontFamily: {

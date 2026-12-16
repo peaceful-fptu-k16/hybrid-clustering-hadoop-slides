@@ -34,7 +34,7 @@ const TAXONOMY: {
     desc: 'Quá tải RDBMS trước dữ liệu lớn và kiến trúc MapReduce tổng quát.',
     icon: Database,
     accent: 'cyan',
-    badgeColor: 'text-cyan-300 bg-cyan-500/15 border-cyan-400/30',
+    badgeColor: 'text-sky-700 bg-sky-100 border-sky-200',
   },
   {
     refs: '[8–14]',
@@ -42,7 +42,7 @@ const TAXONOMY: {
     desc: 'Phân loại thuật toán kinh điển, y sinh, dữ liệu không gian & ảnh.',
     icon: Layers,
     accent: 'slate',
-    badgeColor: 'text-indigo-300 bg-indigo-500/15 border-indigo-400/30',
+    badgeColor: 'text-indigo-700 bg-indigo-100 border-indigo-200',
   },
   {
     refs: '[15–17, 21]',
@@ -50,7 +50,7 @@ const TAXONOMY: {
     desc: 'Tài liệu nền tảng về k-means, biến thể phân hoạch và liên kết cụm.',
     icon: GitBranch,
     accent: 'emerald',
-    badgeColor: 'text-emerald-300 bg-emerald-500/15 border-emerald-400/30',
+    badgeColor: 'text-emerald-700 bg-emerald-100 border-emerald-200',
   },
   {
     refs: '[19–25]',
@@ -58,7 +58,7 @@ const TAXONOMY: {
     desc: 'Kết hợp giữa các họ thuật toán hoặc chạy trên bộ dữ liệu mẫu nhỏ.',
     icon: Network,
     accent: 'violet',
-    badgeColor: 'text-violet-300 bg-violet-500/15 border-violet-400/30',
+    badgeColor: 'text-violet-700 bg-violet-100 border-violet-200',
   },
 ];
 
@@ -98,41 +98,40 @@ export const Slide03RelatedWorks: React.FC<Props> = ({ slide, totalSlides }) => 
                     <span className={`rounded-lg border px-2.5 py-0.5 font-mono text-[11px] font-extrabold ${item.badgeColor}`}>
                       {item.refs}
                     </span>
-                    <Icon className="h-4 w-4 text-slate-300" />
+                    <Icon className="h-4 w-4 text-slate-600" />
                   </div>
-                  <h3 className="mt-2 font-display text-[14.5px] font-extrabold text-white">
+                  <h3 className="mt-2 font-display text-[14.5px] font-extrabold text-slate-900">
                     {item.title}
                   </h3>
-                  <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-300">{item.desc}</p>
+                  <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-600">{item.desc}</p>
                 </SpotlightCard>
               );
             })}
           </div>
 
-          {/* Highlighted [18] Direct Baseline */}
           <SpotlightCard accent="ember" className="flex-1 p-4" delay={0.28}>
             <div className="flex h-full items-center justify-between gap-4">
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="rounded-lg bg-orange-500/20 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-orange-300 ring-1 ring-orange-400/35">
+                  <span className="rounded-lg border border-orange-200 bg-orange-100 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-orange-800">
                     [18] Tiền đề trực tiếp · 2014
                   </span>
-                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-slate-300">
-                    <Sparkles className="h-3.5 w-3.5 text-orange-400" /> Patil &amp; Nandedkar
+                  <span className="inline-flex items-center gap-1 font-mono text-[11px] font-bold text-slate-700">
+                    <Sparkles className="h-3.5 w-3.5 text-orange-600" /> Patil &amp; Nandedkar
                   </span>
                 </div>
-                <h3 className="mt-1.5 font-display text-[15.5px] font-extrabold text-white">
+                <h3 className="mt-1.5 font-display text-[15.5px] font-extrabold text-slate-900">
                   Xử lý dữ liệu NCDC Hadoop trước bài báo
                 </h3>
-                <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-300">
+                <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-600">
                   Bài báo trích dẫn rải rác [1–25] thay vì tách mục Related Works riêng, kế thừa trực tiếp bài toán thời tiết từ [18] nhưng chưa chuẩn hóa đối chứng.
                 </p>
               </div>
-              <div className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-orange-400/30 bg-orange-500/10 px-4 py-3">
-                <span className="font-mono text-[26px] font-extrabold leading-none text-orange-300">
+              <div className="flex shrink-0 flex-col items-center justify-center rounded-2xl border border-orange-200 bg-white px-4 py-3 shadow-sm">
+                <span className="font-mono text-[26px] font-extrabold leading-none text-orange-600">
                   <AnimatedNumber value={25} />
                 </span>
-                <span className="mt-1 font-mono text-[10px] font-bold uppercase text-slate-300">
+                <span className="mt-1 font-mono text-[10px] font-bold uppercase text-slate-500">
                   Trích dẫn
                 </span>
               </div>
@@ -144,14 +143,14 @@ export const Slide03RelatedWorks: React.FC<Props> = ({ slide, totalSlides }) => 
         <div className="col-span-5 flex h-full flex-col justify-between gap-3">
           <SpotlightCard accent="crimson" className="p-3.5" delay={0.1}>
             <div className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-500/20 text-rose-300">
+              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
                 <AlertOctagon className="h-5 w-5" />
               </div>
               <div>
-                <div className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-rose-300">
+                <div className="font-mono text-[10.5px] font-extrabold uppercase tracking-wider text-rose-700">
                   Khoảng trống Phản biện
                 </div>
-                <div className="font-display text-[14.5px] font-extrabold text-white">
+                <div className="font-display text-[14.5px] font-extrabold text-slate-900">
                   3 Baseline Kinh điển Bị Bỏ Sót
                 </div>
               </div>
@@ -165,14 +164,14 @@ export const Slide03RelatedWorks: React.FC<Props> = ({ slide, totalSlides }) => 
                 <div className="flex h-full flex-col justify-center">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <Icon className="h-4 w-4 text-amber-300" />
-                      <span className="font-display text-[14.5px] font-extrabold text-white">{b.name}</span>
+                      <Icon className="h-4 w-4 text-amber-600" />
+                      <span className="font-display text-[14.5px] font-extrabold text-slate-900">{b.name}</span>
                     </div>
-                    <span className="rounded-md border border-amber-400/30 bg-amber-500/15 px-2 py-0.5 font-mono text-[10.5px] font-bold text-amber-200">
+                    <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 font-mono text-[10.5px] font-bold text-amber-800">
                       {b.tag}
                     </span>
                   </div>
-                  <p className="mt-1.5 text-pretty-vi text-[12px] leading-snug text-slate-300">{b.desc}</p>
+                  <p className="mt-1.5 text-pretty-vi text-[12px] leading-snug text-slate-600">{b.desc}</p>
                 </div>
               </SpotlightCard>
             );

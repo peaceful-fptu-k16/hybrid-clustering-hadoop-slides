@@ -34,7 +34,7 @@ import {
 
 const FONT_STEPS = [11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 22, 24] as const;
 const FONT_STORAGE_KEY = 'hybrid_clustering_presenter_font_v1';
-const THEME_STORAGE_KEY = 'hybrid_clustering_presenter_dark';
+const THEME_STORAGE_KEY = 'hybrid_clustering_presenter_dark_v2';
 
 const FOCUS_CONTROLS: { id: number | null; shortLabel: string; label: string }[] = [
   { id: null, shortLabel: 'Tất cả', label: 'Tất cả 3 lỗi' },
@@ -123,9 +123,9 @@ export const PresenterView: React.FC = () => {
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
-      return saved === null ? true : saved === 'true';
+      return saved === null ? false : saved === 'true';
     } catch {
-      return true;
+      return false;
     }
   });
 
@@ -871,22 +871,31 @@ export const PresenterView: React.FC = () => {
                 </div>
 
                 {nextSlide ? (
-                  <button
-                    type="button"
+                  <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => goToSlide(currentIndex + 1)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        goToSlide(currentIndex + 1);
+                      }
+                    }}
                     title="Bấm để chuyển sang slide kế tiếp"
                     className="group relative flex-1 min-h-0 w-full cursor-pointer overflow-hidden rounded-xl transition hover:ring-2 hover:ring-emerald-400/70"
                   >
-                    <SlidePreviewBox
-                      slideIndex={currentIndex + 1}
-                      isPlaying={false}
-                      slide8Tab={slide8Tab}
-                      slide12Focus={slide12Focus}
-                    />
+                    <div className="pointer-events-none h-full w-full">
+                      <SlidePreviewBox
+                        slideIndex={currentIndex + 1}
+                        isPlaying={false}
+                        slide8Tab={slide8Tab}
+                        slide12Focus={slide12Focus}
+                      />
+                    </div>
                     <span className="pointer-events-none absolute bottom-1.5 right-1.5 rounded-lg bg-slate-900/85 px-2 py-0.5 text-[10px] font-bold text-emerald-300 opacity-0 transition group-hover:opacity-100">
                       Chuyển tiếp →
                     </span>
-                  </button>
+                  </div>
                 ) : (
                   <div
                     className={`flex flex-1 flex-col items-center justify-center rounded-xl border border-dashed text-center ${
@@ -956,18 +965,27 @@ export const PresenterView: React.FC = () => {
                   )}
                 </div>
                 {nextSlide ? (
-                  <button
-                    type="button"
+                  <div
+                    role="button"
+                    tabIndex={0}
                     onClick={() => goToSlide(currentIndex + 1)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        goToSlide(currentIndex + 1);
+                      }
+                    }}
                     className="flex-1 min-h-0 w-full cursor-pointer overflow-hidden"
                   >
-                    <SlidePreviewBox
-                      slideIndex={currentIndex + 1}
-                      isPlaying={false}
-                      slide8Tab={slide8Tab}
-                      slide12Focus={slide12Focus}
-                    />
-                  </button>
+                    <div className="pointer-events-none h-full w-full">
+                      <SlidePreviewBox
+                        slideIndex={currentIndex + 1}
+                        isPlaying={false}
+                        slide8Tab={slide8Tab}
+                        slide12Focus={slide12Focus}
+                      />
+                    </div>
+                  </div>
                 ) : (
                   <div className="flex flex-1 items-center justify-center rounded-lg border border-dashed border-emerald-500/30 text-[10.5px] font-bold text-emerald-400">
                     Slide cuối (Q&amp;A)
