@@ -15,23 +15,26 @@ const AUDIT_ERRORS = [
   {
     id: 1,
     icon: AlertOctagon,
-    title: 'Lỗi 1 · TP rate = 1.2 (Bất khả thi)',
+    title: 'Lỗi 1 · Tỷ lệ TP rate = 1.2 (Vượt 100%!)',
+    visual: 'Thang hợp lệ: [0.00 ────── 1.00]  ❌ 1.20',
     detail:
-      'True Positive Rate = TP / (TP + FN) là tỷ lệ xác suất thuộc [0, 1]. Giá trị 1.2 (120%) ở thuật toán Hybrid hoàn toàn sai toán học.',
+      'Tỷ lệ phát hiện đúng TP / (TP + FN) không bao giờ vượt quá 1.0 (100%). Con số 1.2 ở dòng Hybrid là bất khả thi toán học.',
   },
   {
     id: 2,
     icon: GitCompare,
-    title: 'Lỗi 2 · TPR = 1.00 mâu thuẫn Recall = 0.24',
+    title: 'Lỗi 2 · Hai cột cùng công thức lại khác số',
+    visual: 'TP rate (1.00)  ≠  Recall (0.24)  ❌',
     detail:
-      'Về định nghĩa, TP rate và Recall là hai tên gọi của cùng một công thức (TPR ≡ Recall). Cả 3 hàng trong bảng đều lệch nhau.',
+      'Trong khoa học dữ liệu, TP rate và Recall là 2 tên của CÙNG 1 phép chia. Thế nhưng cả 3 dòng trong bảng đều in 2 số khác hẳn nhau.',
   },
   {
     id: 3,
     icon: CalendarRange,
-    title: 'Lỗi 3 · "Data point" thực chất là Số Tháng',
+    title: 'Lỗi 3 · Nhầm “Số Tháng” thành “Số Điểm”',
+    visual: 'Ghi 12, 5, 8 (Tháng) ≠ 1.095, 444, 735 (Dòng)',
     detail:
-      'Giá trị 12, 5, 8 ở cột cuối chính là số cụm tháng trong Figs 9–11, không phải số điểm dữ liệu (1.095, 444 và 735 bản ghi).',
+      'Cột cuối đặt tên là Data point (điểm dữ liệu), nhưng con số 12, 5, 8 thực chất là số tháng của Hình 9–11.',
   },
 ];
 
@@ -45,13 +48,13 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
 
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
-      <div className="flex h-full flex-col justify-between gap-3.5">
+      <div className="flex h-full flex-col justify-between gap-3">
         {/* Top Segmented Focus Controls */}
         <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase text-slate-700">
+            <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-extrabold uppercase text-slate-800">
               <Filter className="h-4 w-4 text-orange-600" />
-              <span>Soi lỗi Table 2:</span>
+              <span>Bấm soi từng lỗi trên bảng:</span>
             </span>
             {[
               { id: null, label: 'Tất cả 3 lỗi' },
@@ -63,10 +66,10 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
                 key={String(btn.id)}
                 type="button"
                 onClick={() => onChangeFocusError?.(btn.id)}
-                className={`rounded-lg px-3 py-1.5 text-xs font-bold transition ${
+                className={`rounded-lg px-3 py-1.5 text-xs font-extrabold transition ${
                   focusError === btn.id
                     ? 'bg-rose-600 text-white shadow-sm'
-                    : 'border border-slate-200 bg-white text-slate-700 hover:bg-slate-50'
+                    : 'border border-slate-300 bg-white text-slate-700 hover:bg-slate-50'
                 }`}
               >
                 {btn.label}
@@ -74,24 +77,24 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
             ))}
           </div>
           <span className="font-mono text-[11px] font-bold text-slate-500">
-            Table 2 · Final result analysis (Trang 246)
+            Table 2 · Bảng kết quả tổng hợp (Trang 246)
           </span>
         </div>
 
-        {/* Light Crisp Table 2 */}
-        <SpotlightCard accent="slate" className="p-4" delay={0.05}>
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-            <table className="w-full border-collapse text-[13px]">
+        {/* 2.5D Table 2 with Visual Error Badges */}
+        <SpotlightCard accent="slate" className="p-3.5" delay={0.05}>
+          <div className="overflow-hidden rounded-2xl border border-slate-300 bg-white">
+            <table className="w-full border-collapse text-[12.5px]">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50 text-left font-mono text-[11px] uppercase tracking-wider text-slate-600">
-                  <th className="px-3.5 py-2.5">Algorithm</th>
+                <tr className="border-b border-slate-200 bg-slate-100 text-left font-mono text-[11px] uppercase tracking-wider text-slate-700">
+                  <th className="px-3.5 py-2.5">Thuật toán</th>
                   <th className="px-3.5 py-2.5">TP rate</th>
                   <th className="px-3.5 py-2.5">FP rate</th>
                   <th className="px-3.5 py-2.5">Precision</th>
                   <th className="px-3.5 py-2.5">Recall</th>
                   <th className="px-3.5 py-2.5">F-measure</th>
                   <th className="px-3.5 py-2.5">Time (s)</th>
-                  <th className="px-3.5 py-2.5">Data point (Thực: Số tháng)</th>
+                  <th className="px-3.5 py-2.5">Data point (Thực tế: Số tháng)</th>
                 </tr>
               </thead>
               <tbody>
@@ -100,40 +103,46 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
                   const isKmeans = idx === 0;
                   return (
                     <tr key={m.algorithm} className="border-t border-slate-100 font-medium text-slate-800">
-                      <td className="px-3.5 py-3 font-extrabold" style={{ color: m.color }}>
+                      <td className="px-3.5 py-2.5 font-extrabold" style={{ color: m.color }}>
                         {m.algorithm}
                       </td>
                       <td
-                        className={`px-3.5 py-3 font-mono font-extrabold transition ${
+                        className={`px-3.5 py-2.5 font-mono font-extrabold transition ${
                           (isHybrid && isHL(1)) || (isKmeans && isHL(2))
-                            ? 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-300'
+                            ? 'bg-rose-50 text-rose-700 ring-2 ring-inset ring-rose-400'
                             : 'text-slate-700'
                         }`}
                       >
                         {m.tpRate}
+                        {isHybrid && isHL(1) && (
+                          <span className="ml-1.5 rounded bg-rose-600 px-1.5 py-0.5 text-[9.5px] text-white">&gt; 1.0!</span>
+                        )}
                       </td>
-                      <td className="px-3.5 py-3 font-mono">{m.fpRate}</td>
-                      <td className="px-3.5 py-3 font-mono">{m.precision.toFixed(2)}</td>
+                      <td className="px-3.5 py-2.5 font-mono">{m.fpRate}</td>
+                      <td className="px-3.5 py-2.5 font-mono">{m.precision.toFixed(2)}</td>
                       <td
-                        className={`px-3.5 py-3 font-mono font-extrabold transition ${
+                        className={`px-3.5 py-2.5 font-mono font-extrabold transition ${
                           isKmeans && isHL(2)
-                            ? 'bg-rose-50 text-rose-700 ring-1 ring-inset ring-rose-300'
+                            ? 'bg-rose-50 text-rose-700 ring-2 ring-inset ring-rose-400'
                             : 'text-slate-700'
                         }`}
                       >
                         {m.recall.toFixed(2)}
+                        {isKmeans && isHL(2) && (
+                          <span className="ml-1.5 rounded bg-rose-600 px-1.5 py-0.5 text-[9.5px] text-white">≠ 1.00</span>
+                        )}
                       </td>
-                      <td className="px-3.5 py-3 font-mono">{m.fMeasure.toFixed(2)}</td>
-                      <td className="px-3.5 py-3 font-mono">{m.timeSec}</td>
+                      <td className="px-3.5 py-2.5 font-mono">{m.fMeasure.toFixed(2)}</td>
+                      <td className="px-3.5 py-2.5 font-mono">{m.timeSec}</td>
                       <td
-                        className={`px-3.5 py-3 font-mono font-extrabold transition ${
+                        className={`px-3.5 py-2.5 font-mono font-extrabold transition ${
                           isHL(3)
-                            ? 'bg-amber-50 text-amber-800 ring-1 ring-inset ring-amber-300'
+                            ? 'bg-amber-50 text-amber-800 ring-2 ring-inset ring-amber-400'
                             : 'text-slate-700'
                         }`}
                       >
                         {m.months}{' '}
-                        <span className="text-[11px] font-normal text-slate-500">({m.records} bản ghi)</span>
+                        <span className="text-[11px] font-semibold text-slate-500">tháng ({m.records} dòng)</span>
                       </td>
                     </tr>
                   );
@@ -143,7 +152,7 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
           </div>
         </SpotlightCard>
 
-        {/* 3 Clickable Verdict Cards */}
+        {/* 3 Visual Proof Error Cards */}
         <div className="grid flex-1 grid-cols-3 gap-4">
           {AUDIT_ERRORS.map((err) => {
             const active = isHL(err.id);
@@ -154,23 +163,28 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
                 accent={active ? 'crimson' : 'slate'}
                 asButton
                 onClick={() => onChangeFocusError?.(focusError === err.id ? null : err.id)}
-                className={`p-4 transition ${active ? 'opacity-100' : 'opacity-45'}`}
-                delay={0.08 * err.id}
+                className={`p-3.5 transition ${active ? 'opacity-100' : 'opacity-45'}`}
+                delay={0.07 * err.id}
               >
-                <div className="flex items-center gap-2 text-xs font-extrabold text-rose-700">
-                  <Icon className="h-4 w-4 shrink-0" />
-                  <span>{err.title}</span>
+                <div className="flex h-full flex-col justify-between">
+                  <div className="flex items-center gap-2 text-xs font-extrabold text-rose-800">
+                    <Icon className="h-4 w-4 shrink-0 text-rose-600" />
+                    <span>{err.title}</span>
+                  </div>
+                  <div className="my-1.5 rounded-lg border border-rose-200 bg-white px-2.5 py-1.5 text-center font-mono text-[10.5px] font-extrabold text-rose-700">
+                    {err.visual}
+                  </div>
+                  <p className="text-pretty-vi text-[11.5px] leading-snug text-slate-700">{err.detail}</p>
                 </div>
-                <p className="mt-2 text-pretty-vi text-[12px] leading-snug text-slate-700">{err.detail}</p>
               </SpotlightCard>
             );
           })}
         </div>
 
-        <div className="surface-emerald flex items-center gap-2 px-4 py-2 text-[12px] font-semibold text-emerald-900">
+        <div className="surface-emerald flex items-center gap-2 px-4 py-1.5 text-[11.5px] font-semibold text-emerald-950">
           <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
           <span>
-            Nhấp trực tiếp vào từng thẻ lỗi hoặc nút lọc phía trên để đối chiếu nhanh ô bị sai (đồng bộ trực tiếp với màn hình Presenter).
+            Nhấp vào từng thẻ bên dưới hoặc nút lọc phía trên để làm nổi bật đúng ô bị sai (đồng bộ trực tiếp với màn hình Presenter).
           </span>
         </div>
       </div>

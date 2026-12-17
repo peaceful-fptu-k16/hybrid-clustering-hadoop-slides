@@ -8,6 +8,7 @@ import {
   Clock,
   ExternalLink,
   Eye,
+  FileText,
   Filter,
   HelpCircle,
   Lightbulb,
@@ -20,10 +21,12 @@ import {
   Sparkles,
   Sun,
   Users,
+  X,
 } from 'lucide-react';
 import { PROJECT_META, SLIDES } from '../data/deckData';
 import { PRESENTER_SCRIPTS, SPEAKER_ASSIGNMENTS } from '../data/presenterScripts';
 import { SlidePreviewBox } from '../components/SlidePreviewBox';
+import { PaperAnalysisPanel } from '../components/PaperAnalysisPanel';
 import {
   SyncedDeckState,
   createInstanceId,
@@ -43,7 +46,7 @@ const FOCUS_CONTROLS: { id: number | null; shortLabel: string; label: string }[]
   { id: 3, shortLabel: 'Data=Tháng', label: 'Lỗi 3: Data=Tháng' },
 ];
 
-type ScriptTab = 'speech' | 'highlights' | 'qa' | 'team';
+type ScriptTab = 'speech' | 'highlights' | 'paper' | 'qa' | 'team';
 type FontMode = 'auto' | number;
 
 function renderSpeechWithCues(paragraph: string, isDark: boolean) {
@@ -130,6 +133,7 @@ export const PresenterView: React.FC = () => {
   });
 
   const [activeTab, setActiveTab] = useState<ScriptTab>('speech');
+  const [showPaperModal, setShowPaperModal] = useState<boolean>(false);
   const [showAllQa, setShowAllQa] = useState<boolean>(false);
   const [resizeTick, setResizeTick] = useState<number>(0);
 
@@ -469,6 +473,17 @@ export const PresenterView: React.FC = () => {
       );
     }
 
+    if (activeTab === 'paper') {
+      return (
+        <PaperAnalysisPanel
+          currentSlideId={currentSlide.id}
+          isDark={isDark}
+          onJumpToSlide={goToSlide}
+          onToggleExpand={() => setShowPaperModal(true)}
+        />
+      );
+    }
+
     if (activeTab === 'qa') {
       return (
         <div className="space-y-2.5 text-sm">
@@ -630,14 +645,14 @@ export const PresenterView: React.FC = () => {
   };
 
   const renderTabBar = (compact?: boolean) => (
-    <div className="grid grid-cols-4 gap-1 rounded-xl bg-slate-950/20 p-1">
+    <div className="grid grid-cols-5 gap-1 rounded-xl bg-slate-950/15 p-1">
       <button
         type="button"
         onClick={() => setActiveTab('speech')}
         className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
           activeTab === 'speech'
             ? 'bg-[#E65100] text-white shadow'
-            : `${mutedText} hover:text-white`
+            : `${mutedText} hover:text-slate-900 dark:hover:text-white`
         }`}
       >
         <BookOpen className="h-3.5 w-3.5 shrink-0" />
@@ -649,7 +664,7 @@ export const PresenterView: React.FC = () => {
         className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
           activeTab === 'highlights'
             ? 'bg-[#1C4587] text-white shadow'
-            : `${mutedText} hover:text-white`
+            : `${mutedText} hover:text-slate-900 dark:hover:text-white`
         }`}
       >
         <Eye className="h-3.5 w-3.5 shrink-0" />
@@ -657,11 +672,23 @@ export const PresenterView: React.FC = () => {
       </button>
       <button
         type="button"
+        onClick={() => setActiveTab('paper')}
+        className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
+          activeTab === 'paper'
+            ? 'bg-[#7C3AED] text-white shadow'
+            : `${mutedText} hover:text-slate-900 dark:hover:text-white`
+        }`}
+      >
+        <FileText className="h-3.5 w-3.5 shrink-0" />
+        <span className="truncate">{compact ? 'Bài báo' : 'Bài báo gốc'}</span>
+      </button>
+      <button
+        type="button"
         onClick={() => setActiveTab('qa')}
         className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
           activeTab === 'qa'
             ? 'bg-[#0F766E] text-white shadow'
-            : `${mutedText} hover:text-white`
+            : `${mutedText} hover:text-slate-900 dark:hover:text-white`
         }`}
       >
         <HelpCircle className="h-3.5 w-3.5 shrink-0" />
@@ -673,7 +700,7 @@ export const PresenterView: React.FC = () => {
         className={`flex items-center justify-center gap-1 rounded-lg px-1.5 py-1 text-[11.5px] font-bold transition ${
           activeTab === 'team'
             ? 'bg-[#059669] text-white shadow'
-            : `${mutedText} hover:text-white`
+            : `${mutedText} hover:text-slate-900 dark:hover:text-white`
         }`}
       >
         <Users className="h-3.5 w-3.5 shrink-0" />
@@ -725,6 +752,16 @@ export const PresenterView: React.FC = () => {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <button
+              type="button"
+              onClick={() => setShowPaperModal(true)}
+              title="Mở cửa sổ đọc Bài báo gốc & Phân tích chi tiết từng phần (giống bản PDF)"
+              className="inline-flex items-center gap-1 rounded-xl bg-[#7C3AED] px-2.5 py-1 text-[11px] font-bold text-white shadow-sm transition hover:bg-violet-700"
+            >
+              <FileText className="h-3.5 w-3.5" />
+              <span className="hidden md:inline">Phân tích Bài báo</span>
+            </button>
+
             <button
               type="button"
               onClick={openAudienceScreen}
@@ -930,7 +967,10 @@ export const PresenterView: React.FC = () => {
                 {renderTabBar(false)}
               </div>
 
-              <div ref={scrollContainerRef} className="flex-1 min-h-0 overflow-y-auto px-4 py-3">
+              <div
+                ref={scrollContainerRef}
+                className={`flex-1 min-h-0 px-4 py-3 ${activeTab === 'paper' ? 'flex flex-col overflow-hidden' : 'overflow-y-auto'}`}
+              >
                 {renderTabBody()}
               </div>
             </section>
@@ -1016,7 +1056,10 @@ export const PresenterView: React.FC = () => {
                 {renderTabBar(true)}
               </div>
 
-              <div ref={scrollContainerRef} className="flex-1 min-h-0 overflow-y-auto px-3 py-2">
+              <div
+                ref={scrollContainerRef}
+                className={`flex-1 min-h-0 px-3 py-2 ${activeTab === 'paper' ? 'flex flex-col overflow-hidden' : 'overflow-y-auto'}`}
+              >
                 {renderTabBody()}
               </div>
             </section>
@@ -1106,6 +1149,54 @@ export const PresenterView: React.FC = () => {
           </button>
         </div>
       </footer>
+
+      {/* Full-Screen Paper & Side-by-Side Analysis Studio Modal */}
+      {showPaperModal && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-slate-950/75 p-3 backdrop-blur-md sm:p-5">
+          <div
+            className={`mx-auto flex h-full w-full max-w-[1520px] flex-col overflow-hidden rounded-2xl border p-3.5 shadow-2xl sm:p-4 ${
+              isDark ? 'border-slate-700 bg-[#0B1224] text-slate-100' : 'border-slate-200 bg-white text-slate-900'
+            }`}
+          >
+            <div className="mb-2.5 flex shrink-0 items-center justify-between gap-3 border-b border-slate-200/70 pb-2.5 dark:border-slate-700/60">
+              <div className="flex items-center gap-2.5">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#7C3AED] text-white">
+                  <FileText className="h-4 w-4" />
+                </div>
+                <div>
+                  <h2 className="text-sm font-extrabold sm:text-base">
+                    Tài liệu Gốc &amp; Phân tích Giải thích Chi tiết Song song (Kumar &amp; Singh, BDMA 2019)
+                  </h2>
+                  <p className={`text-[11.5px] ${mutedText}`}>
+                    Đối chiếu trực tiếp văn bản tiếng Anh, hình vẽ/bảng biểu gốc bên trái với phần dịch nghĩa, mổ xẻ kỹ thuật &amp; phản biện bên phải
+                  </p>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowPaperModal(false)}
+                className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-slate-100 px-3 py-1.5 text-xs font-extrabold text-slate-800 hover:bg-slate-200"
+              >
+                <X className="h-4 w-4" />
+                <span>Đóng</span>
+              </button>
+            </div>
+
+            <div className="flex-1 min-h-0 overflow-hidden">
+              <PaperAnalysisPanel
+                currentSlideId={currentSlide.id}
+                isDark={isDark}
+                onJumpToSlide={(idx) => {
+                  goToSlide(idx);
+                }}
+                isExpandedModal
+                onToggleExpand={() => setShowPaperModal(false)}
+              />
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

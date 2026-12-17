@@ -5,82 +5,87 @@ import { MONTH_DATA_1907 } from '../../data/deckData';
 export const MonthUnionHashMap25D: React.FC = () => {
   const frame = useCurrentFrame();
 
-  /* 4 explicit Single-Shot Set-Union Steps (runs ONCE f=0..240) */
   const kmAlpha = interpolate(frame, [0, 35], [0.4, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const hierAlpha = interpolate(frame, [55, 90], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const dedupAlpha = interpolate(frame, [115, 145], [0.3, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const dedupAlpha = interpolate(frame, [115, 145], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const mergeProg = interpolate(frame, [155, 220], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const ease = 1 - Math.pow(1 - mergeProg, 3);
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#F8FAFF',
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
       <svg viewBox="0 0 1180 335" width="100%" height="100%">
-        <text x="24" y="30" fill="#0F172A" fontSize="14.5" fontWeight="800">
-          GIẢI MÃ FIGS 9, 10 &amp; 11: HYBRID = PHÉP HỢP 12 THÁNG − KHỬ TRÙNG THÁNG 02-1907
+        <text x="22" y="28" fill="#0F172A" fontSize="14.5" fontWeight="800">
+          Giải Mã Trực Quan 2.5D (Hình 9, 10, 11): Vì Sao Hybrid Ra Đúng 1.095 Dòng Của 12 Tháng?
         </text>
 
-        {/* Left Card: k-means (Fig. 9) */}
+        {/* Left 2.5D Tray: k-means (Fig. 9) */}
         <g opacity={kmAlpha}>
-          <rect x="24" y="48" width="286" height="270" rx="18" fill="#F0F9FF" stroke="#7DD3FC" strokeWidth="1.6" />
-          <rect x="24" y="48" width="286" height="36" rx="18" fill="#0284C7" />
-          <text x="167" y="71" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="800">
-            Fig. 9 · k-means (5 tháng &lt; 31 ngày)
+          <rect x="22" y="51" width="286" height="268" rx="18" fill="#0284C7" />
+          <rect x="22" y="45" width="286" height="268" rx="18" fill="#F0F9FF" stroke="#38BDF8" strokeWidth="1.8" />
+          <rect x="22" y="45" width="286" height="36" rx="18" fill="#0284C7" />
+          <text x="165" y="68" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="800">
+            Khay A · k-means (5 tháng ngắn)
           </text>
-          <text x="167" y="108" textAnchor="middle" fill="#0369A1" fontSize="19" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            444 bản ghi
+          <text x="165" y="105" textAnchor="middle" fill="#0369A1" fontSize="19" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+            444 dòng
           </text>
-          {['02-1907 (84)', '04-1907 (90)', '06-1907 (90)', '09-1907 (90)', '11-1907 (90)'].map((m, idx) => {
-            const isFeb = idx === 0;
-            return (
-              <g key={m} transform={`translate(44, ${124 + idx * 36})`}>
-                <rect
-                  x="0"
-                  y="0"
-                  width="246"
-                  height="28"
-                  rx="8"
-                  fill={isFeb ? '#FEF3C7' : '#FFFFFF'}
-                  stroke={isFeb ? '#D97706' : '#BAE6FD'}
-                  strokeWidth={isFeb ? 1.6 : 1}
-                />
-                <text
-                  x="123"
-                  y="18"
-                  textAnchor="middle"
-                  fill={isFeb ? '#92400E' : '#0369A1'}
-                  fontSize="11.5"
-                  fontFamily='"JetBrains Mono", monospace'
-                  fontWeight="800"
-                >
-                  {m}
-                </text>
-              </g>
-            );
-          })}
+          {[
+            { m: 'Tháng 02 (84 dòng) ★ Trùng', feb: true },
+            { m: 'Tháng 04 (90 dòng)', feb: false },
+            { m: 'Tháng 06 (90 dòng)', feb: false },
+            { m: 'Tháng 09 (90 dòng)', feb: false },
+            { m: 'Tháng 11 (90 dòng)', feb: false },
+          ].map((item, idx) => (
+            <g key={item.m} transform={`translate(40, ${120 + idx * 36})`}>
+              <rect x="0" y="2.5" width="250" height="28" rx="8" fill={item.feb ? '#D97706' : '#7DD3FC'} />
+              <rect
+                x="0"
+                y="0"
+                width="250"
+                height="28"
+                rx="8"
+                fill={item.feb ? '#FEF3C7' : '#FFFFFF'}
+                stroke={item.feb ? '#D97706' : '#BAE6FD'}
+                strokeWidth="1.4"
+              />
+              <text
+                x="125"
+                y="18"
+                textAnchor="middle"
+                fill={item.feb ? '#92400E' : '#0369A1'}
+                fontSize="11.5"
+                fontWeight="800"
+              >
+                {item.m}
+              </text>
+            </g>
+          ))}
         </g>
 
-        {/* Middle Card: Hierarchical (Fig. 10) */}
+        {/* Middle 2.5D Tray: Hierarchical (Fig. 10) */}
         <g opacity={hierAlpha}>
-          <rect x="330" y="48" width="296" height="270" rx="18" fill="#ECFDF5" stroke="#6EE7B7" strokeWidth="1.6" />
-          <rect x="330" y="48" width="296" height="36" rx="18" fill="#059669" />
-          <text x="478" y="71" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="800">
-            Fig. 10 · Hierarchical (8 tháng)
+          <rect x="326" y="51" width="296" height="268" rx="18" fill="#059669" />
+          <rect x="326" y="45" width="296" height="268" rx="18" fill="#ECFDF5" stroke="#34D399" strokeWidth="1.8" />
+          <rect x="326" y="45" width="296" height="36" rx="18" fill="#059669" />
+          <text x="474" y="68" textAnchor="middle" fill="#FFFFFF" fontSize="12.5" fontWeight="800">
+            Khay B · Hierarchical (7 tháng dài + T02)
           </text>
-          <text x="478" y="108" textAnchor="middle" fill="#047857" fontSize="19" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            735 bản ghi
+          <text x="474" y="105" textAnchor="middle" fill="#047857" fontSize="19" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+            735 dòng
           </text>
-          {['01-1907 (93)', '02-1907 (84)', '03-1907 (93)', '05-1907 (93)', '07-1907 (93)', '08-1907 (93)', '10-1907 (93)', '12-1907 (93)'].map(
+          {['T01 (93)', 'T02 (84) ★', 'T03 (93)', 'T05 (93)', 'T07 (93)', 'T08 (93)', 'T10 (93)', 'T12 (93)'].map(
             (m, idx) => {
               const col = idx % 2;
               const row = Math.floor(idx / 2);
               const isFeb = idx === 1;
               return (
-                <g key={m} transform={`translate(${348 + col * 134}, ${126 + row * 44})`}>
+                <g key={m} transform={`translate(${344 + col * 134}, ${122 + row * 44})`}>
+                  <rect x="0" y="3" width="126" height="34" rx="8" fill={isFeb ? '#D97706' : '#6EE7B7'} />
                   <rect
                     x="0"
                     y="0"
@@ -89,14 +94,14 @@ export const MonthUnionHashMap25D: React.FC = () => {
                     rx="8"
                     fill={isFeb ? '#FEF3C7' : '#FFFFFF'}
                     stroke={isFeb ? '#D97706' : '#A7F3D0'}
-                    strokeWidth={isFeb ? 1.6 : 1}
+                    strokeWidth="1.4"
                   />
                   <text
                     x="63"
                     y="21"
                     textAnchor="middle"
                     fill={isFeb ? '#92400E' : '#047857'}
-                    fontSize="11"
+                    fontSize="11.5"
                     fontFamily='"JetBrains Mono", monospace'
                     fontWeight="800"
                   >
@@ -108,40 +113,43 @@ export const MonthUnionHashMap25D: React.FC = () => {
           )}
         </g>
 
-        {/* HashMap Merge Connector */}
-        <g transform="translate(642, 134)" opacity={dedupAlpha}>
-          <rect x="0" y="0" width="96" height="92" rx="16" fill="#EA580C" />
-          <text x="48" y="34" textAnchor="middle" fill="#FFEDD5" fontSize="12.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        {/* 3D Extruded HashMap Funnel Filter */}
+        <g transform="translate(638, 126)" opacity={dedupAlpha}>
+          <rect x="0" y="6" width="100" height="104" rx="16" fill="#9A3412" />
+          <rect x="0" y="0" width="100" height="104" rx="16" fill="#EA580C" stroke="#FDBA74" strokeWidth="1.6" />
+          <text x="50" y="28" textAnchor="middle" fill="#FFEDD5" fontSize="11" fontWeight="800">
+            GỘP 2 KHAY
+          </text>
+          <text x="50" y="50" textAnchor="middle" fill="#FFFFFF" fontSize="13.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             HashMap
           </text>
-          <text x="48" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="12" fontWeight="800">
-            A ∪ B
-          </text>
-          <text x="48" y="74" textAnchor="middle" fill="#FEF3C7" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          <rect x="10" y="64" width="80" height="26" rx="7" fill="#FEF3C7" />
+          <text x="50" y="81" textAnchor="middle" fill="#92400E" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             −84 (T02)
           </text>
         </g>
 
-        {/* Right Box: Hybrid 12 Months Calendar (Fig. 11) */}
-        <rect x="754" y="48" width="400" height="270" rx="18" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
-        <rect x="754" y="48" width="400" height="36" rx="18" fill="#EA580C" />
-        <text x="954" y="71" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
-          Fig. 11 · Hybrid = Đủ 12 Tháng (1.095 bản ghi)
+        {/* Right 2.5D Calendar Tray: Hybrid 12 Months (Fig. 11) */}
+        <rect x="754" y="51" width="404" height="268" rx="18" fill="#C2410C" />
+        <rect x="754" y="45" width="404" height="268" rx="18" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
+        <rect x="754" y="45" width="404" height="36" rx="18" fill="#EA580C" />
+        <text x="956" y="68" textAnchor="middle" fill="#FFFFFF" fontSize="13" fontWeight="800">
+          Hình 11 · Hybrid = Đủ Trọn 12 Tháng (1.095 dòng)
         </text>
-        <text x="954" y="106" textAnchor="middle" fill="#C2410C" fontSize="12.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-          444 + 735 − 84 = 1.095 bản ghi (~100 KB)
+        <text x="956" y="103" textAnchor="middle" fill="#9A3412" fontSize="12.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          444 + 735 − 84 (Tháng 02 lặp) = 1.095 dòng
         </text>
 
-        <g transform="translate(772, 122)">
+        <g transform="translate(774, 118)">
           {MONTH_DATA_1907.map((item, idx) => {
             const col = idx % 4;
             const row = Math.floor(idx / 4);
             const both = item.inKmeans && item.inHier;
             const fillCol = both ? '#FEF3C7' : item.inKmeans ? '#E0F2FE' : '#D1FAE5';
-            const strokeCol = both ? '#D97706' : item.inKmeans ? '#0284C7' : '#059669';
+            const lipCol = both ? '#D97706' : item.inKmeans ? '#0284C7' : '#059669';
             const textCol = both ? '#92400E' : item.inKmeans ? '#0369A1' : '#047857';
 
-            /* Vertical-only popY ensures 0 horizontal overlap on all frames */
+            /* Vertical-only popY guarantees 0 horizontal overlap */
             const popY = (1 - ease) * 6;
 
             return (
@@ -150,28 +158,29 @@ export const MonthUnionHashMap25D: React.FC = () => {
                 transform={`translate(${col * 92}, ${row * 58 + popY})`}
                 opacity={0.35 + 0.65 * ease}
               >
+                <rect x="0" y="3.5" width="84" height="46" rx="10" fill={lipCol} />
                 <rect
                   x="0"
                   y="0"
                   width="84"
-                  height="48"
+                  height="46"
                   rx="10"
                   fill={fillCol}
-                  stroke={strokeCol}
+                  stroke={lipCol}
                   strokeWidth={both ? 2 : 1.3}
                 />
                 <text
                   x="42"
-                  y="20"
+                  y="19"
                   textAnchor="middle"
                   fill={textCol}
                   fontSize="11.5"
                   fontFamily='"JetBrains Mono", monospace'
                   fontWeight="800"
                 >
-                  T{item.month.slice(0, 2)}
+                  Tháng {item.month.slice(0, 2)}
                 </text>
-                <text x="42" y="38" textAnchor="middle" fill="#0F172A" fontSize="11" fontWeight="700">
+                <text x="42" y="36" textAnchor="middle" fill="#0F172A" fontSize="11" fontWeight="700">
                   {item.count} dòng
                 </text>
               </g>

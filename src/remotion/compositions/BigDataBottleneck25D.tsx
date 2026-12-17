@@ -1,121 +1,245 @@
 import React from 'react';
 import { AbsoluteFill, interpolate, useCurrentFrame } from 'remotion';
 
+/* Draw an extruded 3D Isometric Column Bar */
+const IsoBar3D: React.FC<{
+  x: number;
+  baseY: number;
+  w: number;
+  h: number;
+  topCol: string;
+  frontCol: string;
+  sideCol: string;
+  label: string;
+  sub: string;
+}> = ({ x, baseY, w, h, topCol, frontCol, sideCol, label, sub }) => {
+  const dx = 12;
+  const dy = -8;
+  const topY = baseY - h;
+  return (
+    <g>
+      {/* Shadow */}
+      <polygon
+        points={`${x + 4},${baseY + 4} ${x + w + 4},${baseY + 4} ${x + w + dx + 6},${baseY + dy + 4} ${x + dx + 6},${baseY + dy + 4}`}
+        fill="rgba(15,23,42,0.12)"
+      />
+      {/* Front Face */}
+      <rect x={x} y={topY} width={w} height={h} fill={frontCol} stroke="#FFFFFF" strokeWidth="1" />
+      {/* Right Extruded Side Face */}
+      <polygon
+        points={`${x + w},${topY} ${x + w + dx},${topY + dy} ${x + w + dx},${baseY + dy} ${x + w},${baseY}`}
+        fill={sideCol}
+        stroke="#FFFFFF"
+        strokeWidth="1"
+      />
+      {/* Top Isometric Lid */}
+      <polygon
+        points={`${x},${topY} ${x + dx},${topY + dy} ${x + w + dx},${topY + dy} ${x + w},${topY}`}
+        fill={topCol}
+        stroke="#FFFFFF"
+        strokeWidth="1"
+      />
+      <text
+        x={x + w / 2}
+        y={baseY + 20}
+        textAnchor="middle"
+        fill="#0F172A"
+        fontSize="13"
+        fontFamily='"JetBrains Mono", monospace'
+        fontWeight="800"
+      >
+        {label}
+      </text>
+      <text x={x + w / 2} y={baseY + 36} textAnchor="middle" fill="#475569" fontSize="10.5" fontWeight="600">
+        {sub}
+      </text>
+    </g>
+  );
+};
+
+/* 3D Cylinder Database Node */
+const CylinderServer3D: React.FC<{
+  cx: number;
+  cy: number;
+  rx: number;
+  h: number;
+  topCol: string;
+  bodyCol: string;
+  strokeCol: string;
+  title: string;
+  status: string;
+}> = ({ cx, cy, rx, h, topCol, bodyCol, strokeCol, title, status }) => {
+  const ry = 14;
+  return (
+    <g transform={`translate(${cx}, ${cy})`}>
+      <ellipse cx="0" cy={h + 8} rx={rx * 0.95} ry={ry} fill="rgba(15,23,42,0.12)" />
+      <path
+        d={`M ${-rx},0 L ${-rx},${h} A ${rx},${ry} 0 0,0 ${rx},${h} L ${rx},0 Z`}
+        fill={bodyCol}
+        stroke={strokeCol}
+        strokeWidth="1.8"
+      />
+      <ellipse cx="0" cy="0" rx={rx} ry={ry} fill={topCol} stroke={strokeCol} strokeWidth="1.8" />
+      <ellipse cx="0" cy={h * 0.34} rx={rx} ry={ry} fill="none" stroke="rgba(255,255,255,0.45)" strokeWidth="1.2" />
+      <text x="0" y={h * 0.52} textAnchor="middle" fill="#FFFFFF" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        {title}
+      </text>
+      <text x="0" y={h * 0.78} textAnchor="middle" fill="#FFF1F2" fontSize="11" fontWeight="700">
+        {status}
+      </text>
+    </g>
+  );
+};
+
 export const BigDataBottleneck25D: React.FC = () => {
   const frame = useCurrentFrame();
 
-  const barGrowth = interpolate(frame, [0, 85], [0.22, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const rdbmsReveal = interpolate(frame, [15, 95], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
-  const hdfsProgress = interpolate(frame, [25, 145], [0.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const barGrowth = interpolate(frame, [0, 80], [0.28, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const rdbmsReveal = interpolate(frame, [15, 90], [0.4, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const hdfsProgress = interpolate(frame, [25, 145], [0.3, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
 
   const tiers = [
-    { label: 'GB', sub: 'RDBMS OK', x: 52, h: 42, col: '#0284C7', bg: '#E0F2FE' },
-    { label: 'TB', sub: 'Chậm dần', x: 122, h: 86, col: '#4F46E5', bg: '#E0E7FF' },
-    { label: 'PB', sub: 'Nghẽn I/O', x: 192, h: 138, col: '#D97706', bg: '#FEF3C7' },
-    { label: 'ZB', sub: 'Quá tải', x: 262, h: 192, col: '#E11D48', bg: '#FFE4E6' },
+    { label: 'GB', sub: 'Ổn định', x: 48, h: 42, top: '#7DD3FC', front: '#0284C7', side: '#0369A1' },
+    { label: 'TB', sub: 'Chậm dần', x: 118, h: 84, top: '#A5B4FC', front: '#4F46E5', side: '#3730A3' },
+    { label: 'PB', sub: 'Nghẽn đĩa', x: 188, h: 132, top: '#FCD34D', front: '#D97706', side: '#B45309' },
+    { label: 'ZB', sub: 'Tê liệt', x: 258, h: 182, top: '#FDA4AF', front: '#E11D48', side: '#9F1239' },
   ];
 
   return (
     <AbsoluteFill
       style={{
-        backgroundColor: '#FFFFFF',
+        backgroundColor: '#F8FAFF',
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
       <svg viewBox="0 0 1180 335" width="100%" height="100%">
-        {/* Left Panel: Exponential Scale & RDBMS Bottleneck */}
-        <rect x="20" y="16" width="514" height="302" rx="18" fill="#FFF8F8" stroke="#FECDD3" strokeWidth="1.5" />
-        <text x="44" y="46" fill="#BE123C" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-          NGHẼN CỔ CHAI: RDBMS ĐƠN NÚT KHI DỮ LIỆU TĂNG BẬC MŨ
+        {/* Left 2.5D Platform: RDBMS Bottleneck */}
+        <rect x="18" y="20" width="516" height="298" rx="20" fill="#CBD5E1" />
+        <rect x="18" y="14" width="516" height="298" rx="20" fill="#FFF8F9" stroke="#FDA4AF" strokeWidth="1.8" />
+        <text x="42" y="44" fill="#BE123C" fontSize="13" fontWeight="800">
+          1. MÔ HÌNH CŨ: 1 MÁY CHỦ RDBMS ĐƠN LẺ BỊ NGHẼN CỔ CHAI
         </text>
 
         {tiers.map((t, idx) => {
-          const factor = interpolate(barGrowth, [idx * 0.14, Math.min(1, idx * 0.14 + 0.52)], [0, 1], {
+          const factor = interpolate(barGrowth, [idx * 0.12, Math.min(1, idx * 0.12 + 0.55)], [0.25, 1], {
             extrapolateLeft: 'clamp',
             extrapolateRight: 'clamp',
           });
-          const safeH = Math.max(12, t.h * factor);
-          const yTop = 258 - safeH;
           return (
-            <g key={t.label}>
-              <rect x={t.x} y={yTop} width="48" height={safeH} rx="8" fill={t.bg} stroke={t.col} strokeWidth="2" />
-              <text x={t.x + 24} y="279" textAnchor="middle" fill="#0F172A" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-                {t.label}
-              </text>
-              <text x={t.x + 24} y="297" textAnchor="middle" fill="#475569" fontSize="10.5" fontWeight="600">
-                {t.sub}
-              </text>
-            </g>
+            <IsoBar3D
+              key={t.label}
+              x={t.x}
+              baseY={254}
+              w={40}
+              h={Math.max(16, t.h * factor)}
+              topCol={t.top}
+              frontCol={t.front}
+              sideCol={t.side}
+              label={t.label}
+              sub={t.sub}
+            />
           );
         })}
 
-        {/* RDBMS Alert Card (Settled, no shake) */}
-        <g transform="translate(366, 114)" opacity={rdbmsReveal}>
-          <rect x="0" y="0" width="144" height="126" rx="16" fill="#FFFFFF" stroke="#FB7185" strokeWidth="2" />
-          <text x="72" y="36" textAnchor="middle" fill="#BE123C" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            RDBMS NODE
+        {/* Funnel Arrow into Single Overloaded Cylinder */}
+        <path d="M 314 156 L 352 156" stroke="#E11D48" strokeWidth="3.5" strokeLinecap="round" opacity={rdbmsReveal} />
+        <polygon points="350,149 362,156 350,163" fill="#E11D48" opacity={rdbmsReveal} />
+
+        <g opacity={rdbmsReveal}>
+          <CylinderServer3D
+            cx={436}
+            cy={110}
+            rx={64}
+            h={118}
+            topCol="#FB7185"
+            bodyCol="#E11D48"
+            strokeCol="#9F1239"
+            title="1 MÁY RDBMS"
+            status="Quá tải 99% I/O"
+          />
+          <rect x="366" y="252" width="140" height="36" rx="10" fill="#FFE4E6" stroke="#FDA4AF" />
+          <text x="436" y="268" textAnchor="middle" fill="#9F1239" fontSize="10.5" fontWeight="800">
+            1 đầu đọc/ghi duy nhất
           </text>
-          <text x="72" y="66" textAnchor="middle" fill="#E11D48" fontSize="22" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            99% I/O
-          </text>
-          <rect x="18" y="84" width="108" height="24" rx="12" fill="#FFE4E6" />
-          <text x="72" y="100" textAnchor="middle" fill="#BE123C" fontSize="11" fontWeight="700">
-            Timeout / Spill
+          <text x="436" y="282" textAnchor="middle" fill="#BE123C" fontSize="10" fontWeight="600">
+            Không kịp khung thời gian
           </text>
         </g>
 
-        {/* Center Bridge */}
-        <g transform="translate(548, 140)" opacity={rdbmsReveal}>
-          <rect x="0" y="0" width="92" height="54" rx="14" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
-          <text x="46" y="23" textAnchor="middle" fill="#C2410C" fontSize="10.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            CHUYỂN DỊCH
+        {/* Center 2.5D Bridge Keycap */}
+        <g transform="translate(546, 134)" opacity={rdbmsReveal}>
+          <rect x="0" y="5" width="90" height="62" rx="15" fill="#C2410C" />
+          <rect x="0" y="0" width="90" height="62" rx="15" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
+          <text x="45" y="26" textAnchor="middle" fill="#9A3412" fontSize="10.5" fontWeight="800">
+            GIẢI PHÁP
           </text>
-          <text x="46" y="42" textAnchor="middle" fill="#EA580C" fontSize="12.5" fontWeight="800">
+          <text x="45" y="45" textAnchor="middle" fill="#EA580C" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             HADOOP →
           </text>
         </g>
 
-        {/* Right Panel: Hadoop Distributed Flow */}
-        <rect x="654" y="16" width="504" height="302" rx="18" fill="#F8FBFF" stroke="#BAE6FD" strokeWidth="1.5" />
-        <text x="678" y="46" fill="#0369A1" fontSize="13" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-          GIẢI PHÁP HADOOP: CHIA BLOCK HDFS + PHÂN CỤM LAI
+        {/* Right 2.5D Platform: Hadoop Distributed + Hybrid */}
+        <rect x="648" y="20" width="514" height="298" rx="20" fill="#CBD5E1" />
+        <rect x="648" y="14" width="514" height="298" rx="20" fill="#F4FAFF" stroke="#7DD3FC" strokeWidth="1.8" />
+        <text x="672" y="44" fill="#0369A1" fontSize="13" fontWeight="800">
+          2. HƯỚNG ĐỀ XUẤT: CHIA TẢI SONG SONG HDFS + PHÂN CỤM LAI
         </text>
 
-        {[0, 1, 2, 3].map((nodeIdx) => {
-          const ny = 76 + nodeIdx * 56;
-          const lineLen = 205 * hdfsProgress;
-          const dotX = 784 + 198 * hdfsProgress;
+        {/* 3 Parallel 2.5D Worker Nodes */}
+        {[
+          { y: 74, title: 'Máy nút #1 (HDFS)', sub: 'Đọc phần dữ liệu 1', col: '#0284C7', bg: '#E0F2FE' },
+          { y: 148, title: 'Máy nút #2 (HDFS)', sub: 'Đọc phần dữ liệu 2', col: '#059669', bg: '#D1FAE5' },
+          { y: 222, title: 'Máy nút #3 (HDFS)', sub: 'Đọc phần dữ liệu 3', col: '#0284C7', bg: '#E0F2FE' },
+        ].map((node, i) => {
+          const lineEnd = 832 + 132 * hdfsProgress;
           return (
-            <g key={nodeIdx} opacity={Math.min(1, hdfsProgress * 2.2)}>
-              <rect x="678" y={ny} width="106" height="42" rx="10" fill="#FFFFFF" stroke="#38BDF8" strokeWidth="1.5" />
-              <text x="731" y={ny + 25} textAnchor="middle" fill="#0369A1" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="700">
-                Block #{nodeIdx + 1}
+            <g key={i} opacity={Math.min(1, hdfsProgress * 2)}>
+              <rect x="672" y={node.y + 4} width="158" height="54" rx="13" fill={node.col} />
+              <rect x="672" y={node.y} width="158" height="54" rx="13" fill="#FFFFFF" stroke={node.col} strokeWidth="1.6" />
+              <text x="751" y={node.y + 23} textAnchor="middle" fill="#0F172A" fontSize="12" fontWeight="800">
+                {node.title}
               </text>
-              <line x1="784" y1={ny + 21} x2={784 + lineLen} y2={ny + 21} stroke={nodeIdx % 2 === 0 ? '#0284C7' : '#059669'} strokeWidth="2.5" />
-              <circle cx={dotX} cy={ny + 21} r="5" fill={nodeIdx % 2 === 0 ? '#0284C7' : '#059669'} />
+              <text x="751" y={node.y + 41} textAnchor="middle" fill="#475569" fontSize="10.5" fontWeight="600">
+                {node.sub}
+              </text>
+
+              <line x1="830" y1={node.y + 27} x2={lineEnd} y2="175" stroke={node.col} strokeWidth="2.8" strokeLinecap="round" />
+              <circle cx={lineEnd} cy={node.y + 27 + (175 - (node.y + 27)) * hdfsProgress} r="5" fill={node.col} />
             </g>
           );
         })}
 
-        {/* Settled Hybrid Box */}
-        <g transform="translate(994, 90)" opacity={Math.max(0.25, hdfsProgress)}>
-          <rect x="0" y="0" width="144" height="192" rx="16" fill="#FFFFFF" stroke="#FB923C" strokeWidth="2" />
-          <text x="72" y="34" textAnchor="middle" fill="#C2410C" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            HYBRID ENGINE
+        {/* Right 2.5D Extruded Hybrid Core Box */}
+        <g transform="translate(970, 74)" opacity={hdfsProgress}>
+          <rect x="0" y="6" width="170" height="206" rx="18" fill="#C2410C" />
+          <rect x="0" y="0" width="170" height="206" rx="18" fill="#FFFFFF" stroke="#FB923C" strokeWidth="2" />
+          <rect x="14" y="14" width="142" height="26" rx="8" fill="#FFEDD5" />
+          <text x="85" y="31" textAnchor="middle" fill="#C2410C" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+            BỘ PHÂN CỤM LAI
           </text>
-          <rect x="16" y="50" width="112" height="34" rx="8" fill="#F0F9FF" stroke="#BAE6FD" />
-          <text x="72" y="71" textAnchor="middle" fill="#0369A1" fontSize="11.5" fontWeight="700">
-            k-means O(nkt)
+
+          <rect x="16" y="52" width="138" height="42" rx="10" fill="#F0F9FF" stroke="#7DD3FC" />
+          <text x="85" y="70" textAnchor="middle" fill="#0369A1" fontSize="11.5" fontWeight="800">
+            B1: k-means
           </text>
-          <text x="72" y="102" textAnchor="middle" fill="#EA580C" fontSize="15" fontWeight="800">
+          <text x="85" y="86" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
+            Tạo cụm nhanh ban đầu
+          </text>
+
+          <text x="85" y="111" textAnchor="middle" fill="#EA580C" fontSize="16" fontWeight="800">
             +
           </text>
-          <rect x="16" y="114" width="112" height="34" rx="8" fill="#ECFDF5" stroke="#A7F3D0" />
-          <text x="72" y="135" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="700">
-            Hierarchical
+
+          <rect x="16" y="118" width="138" height="42" rx="10" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="85" y="136" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="800">
+            B2: Hierarchical
           </text>
-          <text x="72" y="174" textAnchor="middle" fill="#0F172A" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
-            F₁ = 0.90
+          <text x="85" y="152" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
+            Gom tiếp phần còn thiếu
+          </text>
+
+          <text x="85" y="186" textAnchor="middle" fill="#EA580C" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+            Đạt F₁ = 0.90 (12 cụm)
           </text>
         </g>
       </svg>

@@ -108,8 +108,8 @@ export const InteractiveSimulationStage: React.FC<InteractiveSimulationStageProp
         />
       </div>
 
-      {/* Compact Step Walkthrough Control Bar */}
-      <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-slate-200/90 bg-slate-50/90 px-2.5 py-1.5">
+      {/* Compact 2.5D Step Walkthrough Control Bar */}
+      <div className="mt-1.5 flex items-center justify-between gap-2 rounded-xl border border-slate-200 bg-slate-100/90 px-2.5 py-1.5">
         <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto">
           {steps.map((step, idx) => {
             const isActive = idx === activeStepIndex;
@@ -119,19 +119,19 @@ export const InteractiveSimulationStage: React.FC<InteractiveSimulationStageProp
                 key={step.id}
                 type="button"
                 onClick={() => handleSelectStep(step)}
-                className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-[10.5px] font-bold transition ${
+                className={`shrink-0 whitespace-nowrap rounded-lg px-2.5 py-1 font-mono text-[10.5px] font-extrabold transition ${
                   isActive
-                    ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-900/10'
-                    : 'text-slate-500 hover:bg-white/70 hover:text-slate-800'
+                    ? 'bg-white text-slate-900 shadow-sm ring-1 ring-slate-300'
+                    : 'text-slate-600 hover:bg-white/80 hover:text-slate-900'
                 }`}
-                style={isActive ? { borderBottom: `2px solid ${accent}` } : undefined}
+                style={isActive ? { borderBottom: `3px solid ${accent}` } : undefined}
               >
                 {step.label}
               </button>
             );
           })}
-          {activeStep?.summary && (
-            <span className="hidden truncate pl-1.5 text-[11.5px] font-medium text-slate-700 xl:inline">
+          {compositionWidth > 800 && activeStep?.summary && (
+            <span className="hidden truncate pl-1.5 text-[11.5px] font-semibold text-slate-700 xl:inline">
               {activeStep.summary}
             </span>
           )}
@@ -141,7 +141,7 @@ export const InteractiveSimulationStage: React.FC<InteractiveSimulationStageProp
           type="button"
           onClick={handleReplay}
           title="Phát lại mô phỏng từ đầu (1 lần)"
-          className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-2.5 py-1 font-mono text-[10.5px] font-bold text-slate-700 shadow-sm transition hover:bg-slate-100"
+          className="keycap-3d inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-slate-300 border-b-slate-400 bg-white px-2.5 py-1 font-mono text-[10.5px] font-extrabold text-slate-800 transition hover:bg-slate-50"
         >
           <RotateCcw className="h-3 w-3 text-sky-600" />
           <span>Phát lại</span>
