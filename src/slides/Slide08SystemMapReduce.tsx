@@ -1,5 +1,5 @@
 import React from 'react';
-import { AlertOctagon, ArrowRightLeft, Cpu, FileCode2, Laptop, Shuffle } from 'lucide-react';
+import { AlertOctagon, ArrowRightLeft, Cpu, FileCode2, Laptop, ServerCrash, Shuffle } from 'lucide-react';
 import { SlideMeta } from '../data/deckData';
 import { SlideChrome } from '../components/SlideChrome';
 import { SpotlightCard } from '../components/SpotlightCard';
@@ -25,18 +25,18 @@ const MR_STEPS: SimStep[] = [
 const DIFF_ITEMS = [
   {
     aspect: 'Kiểu số & Dấu nhiệt độ',
-    paperSays: 'Khai báo số nguyên (IntWritable) nhưng viết ví dụ thập phân dương: (19070101, 13.9)',
-    fig4Shows: 'Trong ảnh Fig. 4 toàn bộ là số nguyên ÂM: -11, -13, -16 (do chia nguyên -0139 ÷ 10)',
+    paperSays: 'Khai báo số nguyên (IntWritable) nhưng viết ví dụ thập phân dương: (19070101, 13.9).',
+    fig4Shows: 'Ảnh thật Fig. 4 toàn bộ là số nguyên ÂM: -11, -13, -16 (do phép chia nguyên -0139 ÷ 10).',
   },
   {
-    aspect: 'Định dạng Ngày (Key)',
-    paperSays: 'Mô tả khóa ngày viết liền dạng YYYYMMDD (ví dụ: 19070101)',
-    fig4Shows: 'Ảnh chụp tệp kết quả part-0001 in định dạng DD-MM-YYYY (01-01-1907)',
+    aspect: 'Định dạng Ngày (Key) & Tính duy nhất',
+    paperSays: 'Mô tả khóa dạng YYYYMMDD và khẳng định “mỗi cặp khóa – giá trị là duy nhất (unique)”.',
+    fig4Shows: 'Tệp part-0001 in DD-MM-YYYY (01-01-1907); riêng cặp (01-07-1907, -5) lặp y hệt 2 lần!',
   },
   {
-    aspect: 'Tính duy nhất của cặp',
-    paperSays: 'Khẳng định: "Mỗi cặp khóa - giá trị đều là duy nhất (unique)"',
-    fig4Shows: 'Mỗi ngày lặp tối đa 3 dòng; riêng cặp (01-07-1907, -5) xuất hiện y hệt nhau 2 lần!',
+    aspect: 'Thiếu đặc tả cặp <Key, Value> cho pha Phân cụm',
+    paperSays: 'Chỉ nhắc Map và Reduce chung chung như một quy trình lập trình tuần tự.',
+    fig4Shows: 'Thiếu hoàn toàn đặc tả đầu ra Mapper, cơ chế Shuffle/Sort và cách Reducer hợp nhất cụm.',
   },
 ];
 
@@ -50,9 +50,9 @@ export const Slide08SystemMapReduce: React.FC<Props> = ({
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
       <div className="flex h-full flex-col justify-between gap-2.5">
-        {/* Top 2.5D Tab Switcher */}
+        {/* Top Clean Tab Switcher */}
         <div className="flex items-center justify-between gap-3">
-          <div className="inline-flex rounded-xl border border-slate-300 bg-white p-1 shadow-sm">
+          <div className="inline-flex rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
             <button
               type="button"
               onClick={() => onChangeTab?.('dataflow')}
@@ -62,7 +62,7 @@ export const Slide08SystemMapReduce: React.FC<Props> = ({
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              Tab 1: Dây chuyền MapReduce 2.5D (5 Pha)
+              Tab 1: Luồng MapReduce 5 Pha &amp; Lỗ hổng &lt;Key, Value&gt;
             </button>
             <button
               type="button"
@@ -73,11 +73,11 @@ export const Slide08SystemMapReduce: React.FC<Props> = ({
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
               }`}
             >
-              Tab 2: Đối chứng Lời bài viết ↔ Ảnh chụp thật (Fig. 3 &amp; 4)
+              Tab 2: Phản biện Kiến trúc Hadoop &amp; Đối chứng Fig. 3–4
             </button>
           </div>
-          <span className="keycap-3d rounded-lg border border-slate-300 border-b-slate-400 bg-white px-3 py-1 font-mono text-[11px] font-extrabold text-slate-700">
-            Mục 4 • Trang 244
+          <span className="rounded-lg border border-slate-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-slate-600">
+            Mục 4 • Trang 243–244
           </span>
         </div>
 
@@ -90,96 +90,114 @@ export const Slide08SystemMapReduce: React.FC<Props> = ({
               compositionHeight={350}
               isPlaying={isPlaying}
               steps={MR_STEPS}
-              playerHeightClass="h-[268px]"
+              playerHeightClass="h-[246px]"
             />
 
             <div className="grid flex-1 grid-cols-3 gap-4">
               <SpotlightCard accent="cyan" className="p-3.5" delay={0.05}>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-extrabold uppercase text-sky-800">1. Mapper làm gì?</span>
-                  <FileCode2 className="h-4 w-4 text-sky-600" />
+                <div className="flex h-full flex-col justify-start gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-extrabold uppercase text-sky-800">1. Pha Mapper</span>
+                    <FileCode2 className="h-4 w-4 text-sky-600" />
+                  </div>
+                  <ul className="space-y-1.5 text-pretty-vi text-[12px] leading-snug text-slate-700">
+                    <li>• <strong>Đầu vào:</strong> Từng dòng ASCII đọc từ các khối phân mảnh (<code>InputSplit</code>) trên HDFS.</li>
+                    <li>• <strong>Xử lý:</strong> Bỏ giá trị lỗi <code>+9999</code>, lọc mã chất lượng hợp lệ, cắt Ngày &amp; tính <code>Nhiệt độ ÷ 10</code>.</li>
+                  </ul>
                 </div>
-                <p className="mt-1.5 text-[12px] leading-snug text-slate-700">
-                  Đọc từng dòng văn bản, bỏ qua dòng bị lỗi đo, chỉ cắt lấy <strong>Ngày</strong> và <strong>Nhiệt độ ÷ 10</strong>.
-                </p>
               </SpotlightCard>
 
               <SpotlightCard accent="ember" className="p-3.5" delay={0.1}>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-extrabold uppercase text-orange-800">2. Shuffle làm gì?</span>
-                  <Shuffle className="h-4 w-4 text-orange-600" />
+                <div className="flex h-full flex-col justify-start gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-extrabold uppercase text-orange-800">2. Pha Shuffle &amp; Sort</span>
+                    <Shuffle className="h-4 w-4 text-orange-600" />
+                  </div>
+                  <ul className="space-y-1.5 text-pretty-vi text-[12px] leading-snug text-slate-700">
+                    <li>• <strong>Cơ chế:</strong> Gom các lần đo sáng (06h), chiều (13h), tối (20h) có cùng Khóa ngày vào chung 1 danh sách.</li>
+                    <li>• <strong>Thiếu sót:</strong> Bài báo <strong>không đặc tả cặp &lt;Key, Value&gt;</strong> cho vòng lặp phân cụm lai.</li>
+                  </ul>
                 </div>
-                <p className="mt-1.5 text-[12px] leading-snug text-slate-700">
-                  Tự động gom các lần đo sáng (06h), chiều (13h), tối (20h) có <strong>cùng một ngày</strong> lại với nhau.
-                </p>
               </SpotlightCard>
 
               <SpotlightCard accent="emerald" className="p-3.5" delay={0.15}>
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-[11px] font-extrabold uppercase text-emerald-800">3. Reducer làm gì?</span>
-                  <Cpu className="h-4 w-4 text-emerald-600" />
+                <div className="flex h-full flex-col justify-start gap-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] font-extrabold uppercase text-emerald-800">3. Pha Reducer &amp; Xuất</span>
+                    <Cpu className="h-4 w-4 text-emerald-600" />
+                  </div>
+                  <ul className="space-y-1.5 text-pretty-vi text-[12px] leading-snug text-slate-700">
+                    <li>• <strong>Nhiệm vụ:</strong> Nhận danh sách nhiệt độ đã gom theo ngày để tìm cực đại (<code>MAX</code>) và xuất ra <code>part-0001</code>.</li>
+                    <li>• <strong>Mâu thuẫn:</strong> Chưa mô tả cách Reducer gộp tâm cụm phân tán từ nhiều Mapper.</li>
+                  </ul>
                 </div>
-                <p className="mt-1.5 text-[12px] leading-snug text-slate-700">
-                  Nhận dữ liệu đã gom để tạo cụm theo từng thuật toán và rút ra <strong>nhiệt độ cao nhất (Max)</strong>.
-                </p>
               </SpotlightCard>
             </div>
           </>
         ) : (
           <div className="grid flex-1 grid-cols-12 gap-4">
-            {/* Left 8 Cols: Clear Side-by-Side Comparison Table */}
+            {/* Left 8 Cols: 3 Discrepancies + Missing Key-Value Specification */}
             <SpotlightCard accent="slate" className="col-span-8 flex flex-col justify-between p-4" delay={0.05}>
               <div>
                 <div className="mb-2.5 flex items-center gap-2 font-mono text-[11.5px] font-extrabold uppercase text-rose-700">
                   <ArrowRightLeft className="h-4 w-4" />
-                  <span>3 Mâu thuẫn Giữa Lời Mô Tả &amp; Ảnh Chụp Tệp Kết Quả (Fig. 4)</span>
+                  <span>Đối chứng Lời mô tả ↔ Ảnh thật Fig. 4 &amp; Thiếu đặc tả MapReduce</span>
                 </div>
 
                 <div className="space-y-2.5">
                   {DIFF_ITEMS.map((d) => (
                     <div key={d.aspect} className="rounded-xl border border-slate-200 bg-slate-50 p-2.5">
-                      <div className="mb-1 font-display text-[12.5px] font-extrabold text-slate-900">
+                      <div className="mb-1.5 font-display text-[13px] font-extrabold text-slate-900">
                         • {d.aspect}
                       </div>
-                      <div className="grid grid-cols-2 gap-2.5 text-[11.5px]">
-                        <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-2.5 py-1.5 text-slate-800">
+                      <div className="grid grid-cols-2 gap-2.5 text-[11.8px] leading-snug">
+                        <div className="rounded-lg border border-amber-200 bg-amber-50/70 px-3 py-1.5 text-slate-800">
                           <strong className="text-amber-800">Lời trong bài:</strong> {d.paperSays}
                         </div>
-                        <div className="rounded-lg border border-sky-200 bg-sky-50/70 px-2.5 py-1.5 text-slate-800">
-                          <strong className="text-sky-800">Ảnh thật Fig. 4:</strong> {d.fig4Shows}
+                        <div className="rounded-lg border border-sky-200 bg-sky-50/70 px-3 py-1.5 text-slate-800">
+                          <strong className="text-sky-800">Kiểm chứng thật:</strong> {d.fig4Shows}
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
               </div>
+
+              <div className="mt-3 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12px] leading-relaxed text-rose-950">
+                <strong>Kết luận Kiểm chứng Kiến trúc:</strong> Bài báo chỉ dừng ở mức chạy tiền xử lý lọc cặp <code>(Ngày, Nhiệt độ)</code> cục bộ trên 1 máy đơn nút, chưa cung cấp đặc tả MapReduce phân tán cho vòng lặp gom cụm.
+              </div>
             </SpotlightCard>
 
-            {/* Right 4 Cols: Single Laptop Proof + Integer Division Visual */}
-            <div className="col-span-4 flex flex-col justify-between gap-3.5">
-              <SpotlightCard accent="ember" className="p-4" delay={0.1}>
-                <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-orange-800">
-                  <AlertOctagon className="h-4 w-4 text-orange-600" />
-                  <span>Vì sao mất phần lẻ .9°C?</span>
+            {/* Right 4 Cols: BufferedReader Flaw + Single Laptop Proof */}
+            <div className="col-span-4 flex flex-col justify-between gap-3">
+              <SpotlightCard accent="crimson" className="p-3.5" delay={0.1}>
+                <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-rose-800">
+                  <ServerCrash className="h-4 w-4 shrink-0 text-rose-600" />
+                  <span>Lỗi Kiến trúc: Lạm dụng BufferedReader</span>
                 </div>
-                <div className="mt-2 rounded-xl border border-orange-200 bg-white p-2.5 text-center font-mono text-[13px] font-extrabold text-slate-900">
-                  -0139 ÷ 10 = <span className="text-rose-600">-13</span> <span className="text-xs font-normal text-slate-500">(mất -0.9)</span>
-                </div>
-                <p className="mt-1.5 text-[11.5px] leading-snug text-slate-700">
-                  Phép chia số nguyên (<code>int / 10</code>) trong Java tự động cắt cụt phần thập phân, làm giảm độ chính xác nhiệt độ.
+                <p className="mt-1.5 text-pretty-vi text-[12px] leading-relaxed text-slate-700">
+                  Đọc tệp bằng <code>Java BufferedReader</code> thay vì <code>InputFormat</code> chuẩn Hadoop làm <strong>phá vỡ cơ chế phân mảnh song song (InputSplit)</strong> của HDFS và dễ gây tràn RAM (<code>OutOfMemoryError</code>) trên từng node khi gặp Big Data thật.
                 </p>
               </SpotlightCard>
 
-              <SpotlightCard accent="cyan" className="flex-1 p-4" delay={0.15}>
-                <div className="flex h-full flex-col justify-between">
-                  <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-sky-800">
-                    <Laptop className="h-4 w-4 text-sky-600" />
-                    <span>Chạy trên 1 Laptop cá nhân</span>
-                  </div>
-                  <p className="mt-1.5 text-[12px] leading-snug text-slate-700">
-                    Ảnh chụp trình soạn thảo <code>gedit</code> trên Ubuntu lộ đường dẫn thư mục cá nhân <code>/home/nav/Downloads/...</code> và <strong>biểu tượng pin laptop 48%</strong> — chứng tỏ không chạy trên cụm máy chủ đa nút.
-                  </p>
+              <SpotlightCard accent="ember" className="p-3.5" delay={0.14}>
+                <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-orange-800">
+                  <AlertOctagon className="h-4 w-4 shrink-0 text-orange-600" />
+                  <span>Cắt cụt phần lẻ .9°C (int / 10)</span>
                 </div>
+                <div className="mt-1.5 rounded-lg border border-orange-200 bg-white px-3 py-1.5 text-center font-mono text-[12.5px] font-extrabold text-slate-900">
+                  -0139 ÷ 10 = <span className="text-rose-600">-13</span> <span className="text-[11px] font-normal text-slate-500">(mất -0.9°C)</span>
+                </div>
+              </SpotlightCard>
+
+              <SpotlightCard accent="cyan" className="flex-1 p-3.5" delay={0.18}>
+                <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase text-sky-800">
+                  <Laptop className="h-4 w-4 shrink-0 text-sky-600" />
+                  <span>Bằng chứng chạy 1 Laptop cá nhân</span>
+                </div>
+                <p className="mt-1.5 text-pretty-vi text-[11.8px] leading-relaxed text-slate-700">
+                  Ảnh chụp <code>gedit</code> trên Ubuntu (Fig. 4) lộ đường dẫn <code>/home/nav/Downloads/...</code> và <strong>biểu tượng pin laptop 48%</strong> — xác nhận chế độ giả phân tán đơn nút.
+                </p>
               </SpotlightCard>
             </div>
           </div>

@@ -24,15 +24,18 @@ const READOUTS: {
   icon: typeof MapPin;
   label: string;
   value: string;
-  sub: string;
+  bullets: string[];
   accent: SpotlightAccent;
   iconCls: string;
 }[] = [
   {
     icon: MapPin,
-    label: 'Nguồn thu thập',
-    value: 'Trạm 029170 · Phần Lan',
-    sub: 'Hệ thống 20.000 trạm khí tượng NCDC từ 1901',
+    label: 'Nguồn & Định dạng ASCII',
+    value: 'Trạm 029170 · Kuopio',
+    bullets: [
+      'Thuộc mạng lưới ~20.000 trạm NCDC thu thập theo giờ từ năm 1901.',
+      'Dạng chuỗi cố định vị trí (fixed-width), không dùng dấu phẩy CSV hay JSON.',
+    ],
     accent: 'cyan',
     iconCls: 'text-sky-700 bg-sky-100',
   },
@@ -40,7 +43,10 @@ const READOUTS: {
     icon: Calendar,
     label: 'Trường dùng #1 (Khóa)',
     value: 'Ngày 01/01/1907',
-    sub: 'Cắt từ vị trí ký tự 16 đến 23 (8 ký tự)',
+    bullets: [
+      'Chiếm 8 ký tự từ vị trí 16 đến 23 theo chuẩn YYYYMMDD (19070101).',
+      'Được Mapper cắt bằng substring(15, 23) để gom nhóm dữ liệu theo ngày/tháng.',
+    ],
     accent: 'violet',
     iconCls: 'text-violet-700 bg-violet-100',
   },
@@ -48,7 +54,10 @@ const READOUTS: {
     icon: ThermometerSnowflake,
     label: 'Trường dùng #2 (Giá trị)',
     value: '-0139 → -13.9°C',
-    sub: 'NCDC nhân 10 để lưu số nguyên có dấu',
+    bullets: [
+      'Nằm tại vị trí 88–92 (1 ký tự dấu +/- kèm 4 chữ số nguyên đã nhân 10).',
+      'Mã +9999 đánh dấu bị khuyết cảm biến và bắt buộc phải loại bỏ khi lọc.',
+    ],
     accent: 'ember',
     iconCls: 'text-orange-700 bg-orange-100',
   },
@@ -56,7 +65,10 @@ const READOUTS: {
     icon: ShieldCheck,
     label: 'Trường dùng #3 (Bộ lọc)',
     value: 'Quality Code = 1',
-    sub: 'Loại bỏ dòng thiếu nhiệt độ (+9999)',
+    bullets: [
+      'Nằm ngay ký tự thứ 93 liền sau nhiệt độ để kiểm định độ tin cậy phép đo.',
+      'Mapper chỉ giữ các bản ghi đạt mã chuẩn hợp lệ thuộc tập {0, 1, 4, 5, 9}.',
+    ],
     accent: 'emerald',
     iconCls: 'text-emerald-700 bg-emerald-100',
   },
@@ -74,32 +86,32 @@ export const Slide06DataNCDC: React.FC<Props> = ({ slide, totalSlides, isPlaying
           compositionHeight={320}
           isPlaying={isPlaying}
           steps={BYTE_STEPS}
-          playerHeightClass="h-[250px]"
+          playerHeightClass="h-[234px]"
         />
 
-        {/* Intuitive 3-Part Record Structure */}
-        <div className="surface-card flex items-center gap-2 p-1.5">
-          <div className="flex w-[44%] items-center justify-between rounded-xl border border-sky-200 bg-sky-50 px-3 py-1.5">
-            <span className="text-[11px] font-extrabold text-sky-900">1. Vùng Điều khiển (Trạm, Ngày, Tọa độ)</span>
-            <span className="font-mono text-[10.5px] font-extrabold text-sky-700">60 ký tự đầu (1–60)</span>
+        {/* Structured 3-Part Record Layout Strip */}
+        <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
+          <div className="flex w-[44%] items-center justify-between rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5">
+            <span className="text-[11.5px] font-extrabold text-sky-900">1. Control Section (Trạm, Ngày, Tọa độ)</span>
+            <span className="font-mono text-[10.5px] font-extrabold text-sky-700">Byte 1–60 (60B)</span>
           </div>
-          <div className="flex w-[35%] items-center justify-between rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5">
-            <span className="text-[11px] font-extrabold text-orange-900">2. Vùng Bắt buộc (Gió, Mây, Nhiệt độ)</span>
-            <span className="font-mono text-[10.5px] font-extrabold text-orange-700">45 ký tự (61–105)</span>
+          <div className="flex w-[36%] items-center justify-between rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5">
+            <span className="text-[11.5px] font-extrabold text-orange-900">2. Mandatory Section (Gió, Mây, Nhiệt độ)</span>
+            <span className="font-mono text-[10.5px] font-extrabold text-orange-700">Byte 61–105 (45B)</span>
           </div>
-          <div className="flex flex-1 items-center justify-between rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5">
-            <span className="text-[11px] font-extrabold text-slate-700">3. Vùng Phụ thêm</span>
-            <span className="font-mono text-[10.5px] font-bold text-slate-500">106+</span>
+          <div className="flex flex-1 items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
+            <span className="text-[11.5px] font-extrabold text-slate-700">3. Additional Data</span>
+            <span className="font-mono text-[10.5px] font-bold text-slate-500">Byte 106+</span>
           </div>
         </div>
 
-        {/* Bottom 4 Clear 2.5D Summary Tiles */}
+        {/* Bottom 4 Dense Presenter-Ready Tiles (Zero Empty Margins) */}
         <div className="grid flex-1 grid-cols-4 gap-3.5">
           {READOUTS.map((r, idx) => {
             const Icon = r.icon;
             return (
-              <SpotlightCard key={r.label} accent={r.accent} className="p-3" delay={idx * 0.05}>
-                <div className="flex h-full flex-col justify-between">
+              <SpotlightCard key={r.label} accent={r.accent} className="p-3.5" delay={idx * 0.05}>
+                <div className="flex h-full flex-col justify-between gap-1.5">
                   <div className="flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] font-extrabold uppercase tracking-wide text-slate-600">
                       {r.label}
@@ -108,8 +120,12 @@ export const Slide06DataNCDC: React.FC<Props> = ({ slide, totalSlides, isPlaying
                       <Icon className="h-3.5 w-3.5" />
                     </div>
                   </div>
-                  <div className="font-display text-[15px] font-extrabold text-slate-900">{r.value}</div>
-                  <div className="text-[11px] leading-snug text-slate-600">{r.sub}</div>
+                  <div className="font-display text-[14.5px] font-extrabold text-slate-900">{r.value}</div>
+                  <ul className="space-y-1 text-pretty-vi text-[11.2px] leading-snug text-slate-600">
+                    {r.bullets.map((b) => (
+                      <li key={b}>• {b}</li>
+                    ))}
+                  </ul>
                 </div>
               </SpotlightCard>
             );

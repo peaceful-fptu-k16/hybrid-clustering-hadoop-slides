@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
 import { Player, PlayerRef } from '@remotion/player';
-import { BookOpenCheck, Calendar, Cpu, DatabaseZap, Layers, RotateCcw, Sparkles } from 'lucide-react';
+import { BookOpenCheck, Calendar, CheckCircle2, Cpu, ShieldAlert } from 'lucide-react';
 import { PROJECT_META } from '../data/deckData';
 import { AmbientBackdrop } from '../components/AmbientBackdrop';
-import { AnimatedNumber, Reveal } from '../components/MotionPrimitives';
+import { Reveal } from '../components/MotionPrimitives';
 import { SpotlightCard } from '../components/SpotlightCard';
 import { CoverHadoopHero25D } from '../remotion/compositions/CoverHadoopHero25D';
 
@@ -11,27 +11,18 @@ interface SlideProps {
   isPlaying: boolean;
 }
 
-const SCOPE_TILES = [
+const REPORT_PILLARS = [
   {
-    icon: Layers,
-    step: 'PHẦN 1–3',
-    title: 'Động lực & Lý thuyết',
-    desc: 'Vì sao RDBMS nghẽn và điểm yếu khi chạy riêng k-means hoặc Hierarchical.',
-    accent: 'text-orange-700 bg-orange-100 border-orange-300',
+    lead: 'Đề xuất của bài báo:',
+    body: 'Kết hợp tốc độ tuyến tính của k-means với độ linh hoạt của Hierarchical trên Hadoop MapReduce nhằm phân cụm dữ liệu khí tượng NCDC 1907 và rút nhiệt độ cực đại.',
   },
   {
-    icon: DatabaseZap,
-    step: 'PHẦN 4–6',
-    title: 'Dữ liệu & Pipeline Lai',
-    desc: 'Bóc tách bản ghi khí tượng NCDC 1907, MapReduce & quy trình lai 6 bước.',
-    accent: 'text-sky-700 bg-sky-100 border-sky-300',
+    lead: 'Giải mã dữ liệu & mã nguồn:',
+    body: 'Kiểm toán độc lập 30 thuộc tính Table 1, đối chứng ảnh chụp thật Fig. 4 và giải mã cơ chế HashMap gộp 444 + 735 − 84 = 1.095 bản ghi (~100 KB) của đủ 12 tháng.',
   },
   {
-    icon: Cpu,
-    step: 'PHẦN 7–9',
-    title: 'Kiểm toán & Hiện đại hóa',
-    desc: 'Giải mã phép hợp 12 tháng (~100 KB), 3 lỗi Table 2 & hướng nâng cấp Spark.',
-    accent: 'text-emerald-700 bg-emerald-100 border-emerald-300',
+    lead: 'Phản biện 4 nhóm lỗ hổng cốt lõi:',
+    body: 'Chỉ rõ sai sót về kiến trúc Hadoop (Java BufferedReader, thiếu Key-Value), độ phức tạp O(N³) & Hybrid Logic, sai thước đo học không giám sát và thiếu thực nghiệm Scalability.',
   },
 ];
 
@@ -53,8 +44,8 @@ export const Slide01Cover: React.FC<SlideProps> = ({ isPlaying }) => {
     <div className="porcelain-canvas relative flex h-full w-full flex-col justify-between overflow-hidden px-11 pb-5 pt-6 text-[#0F172A]">
       <AmbientBackdrop theme="ember" />
 
-      {/* Top 2.5D Editorial Bar (Zero Presenter Names) */}
-      <header className="relative z-10 flex items-center justify-between">
+      {/* Clean Editorial Header (Zero Presenter Names, Zero Hollow Badges) */}
+      <header className="relative z-10 flex items-center justify-between border-b border-slate-300/70 pb-3">
         <div className="flex items-center gap-4">
           <img src="/assets/fsb-logo.png" alt="FSB Logo" className="h-10 w-auto object-contain" />
           <div className="h-8 w-px bg-slate-300" />
@@ -66,12 +57,12 @@ export const Slide01Cover: React.FC<SlideProps> = ({ isPlaying }) => {
           </div>
         </div>
 
-        <div className="flex items-center gap-2.5">
-          <span className="keycap-3d inline-flex items-center gap-1.5 rounded-full border border-sky-300 border-b-sky-500 bg-white px-3.5 py-1.5 font-mono text-[11px] font-extrabold text-sky-800">
+        <div className="flex items-center gap-2.5 font-mono text-[11px] font-bold text-slate-700">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3.5 py-1.5 text-sky-800 shadow-sm">
             <Cpu className="h-3.5 w-3.5 text-sky-600" />
-            <span>BDMA · Vol. 2, No. 4 (2019)</span>
+            <span>Big Data Mining &amp; Analytics · Vol. 2, No. 4 (2019)</span>
           </span>
-          <span className="keycap-3d inline-flex items-center gap-1.5 rounded-full border border-slate-300 border-b-slate-400 bg-white px-3.5 py-1.5 font-mono text-[11px] font-extrabold text-slate-800">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-1.5 text-slate-700 shadow-sm">
             <Calendar className="h-3.5 w-3.5 text-orange-600" />
             <span>{PROJECT_META.locationYear}</span>
           </span>
@@ -79,125 +70,90 @@ export const Slide01Cover: React.FC<SlideProps> = ({ isPlaying }) => {
       </header>
 
       {/* Main Split Hero */}
-      <div className="relative z-10 grid flex-1 grid-cols-12 items-center gap-7 py-2">
-        {/* Left Headline + 3-Part Visual Roadmap (7 cols) */}
-        <div className="col-span-7 flex flex-col justify-center">
+      <div className="relative z-10 grid flex-1 grid-cols-12 items-center gap-8 py-3">
+        {/* Left Academic Overview (7 cols) — Rich, Clean, Zero 1-line Fragments */}
+        <div className="col-span-7 flex flex-col justify-center gap-4">
           <Reveal delay={0.04}>
-            <div className="keycap-3d mb-3 inline-flex w-fit items-center gap-2 rounded-full border border-orange-300 border-b-orange-500 bg-orange-50 px-3.5 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-orange-800">
-              <Sparkles className="h-3.5 w-3.5 text-orange-600" />
-              <span>Phân tích &amp; Phản biện Học thuật · Khung 9 Phần</span>
-            </div>
-          </Reveal>
-
-          <Reveal delay={0.1}>
-            <h1 className="font-display text-balance-vi text-[33px] font-extrabold leading-[1.15] tracking-tight text-gradient-editorial">
+            <h1 className="font-display text-balance-vi text-[32px] font-extrabold leading-[1.18] tracking-tight text-gradient-editorial">
               {PROJECT_META.paperTitle}
             </h1>
-            <p className="mt-2 text-pretty-vi text-[14.5px] font-semibold text-slate-600">
+            <p className="mt-2 text-pretty-vi text-[15px] font-semibold leading-snug text-slate-600">
               {PROJECT_META.paperTitleVi}
             </p>
           </Reveal>
 
-          <Reveal delay={0.16}>
-            <div className="surface-card mt-3.5 flex items-center justify-between gap-3 px-4 py-2.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <BookOpenCheck className="h-5 w-5 shrink-0 text-sky-600" />
-                <div className="min-w-0 text-[12.5px] text-slate-600">
-                  <span className="font-extrabold text-slate-900">{PROJECT_META.paperAuthors}</span>
-                  <span className="mx-1.5 text-slate-400">·</span>
-                  <span>Trang 240–247</span>
+          {/* Clean Structured Citation Strip (Removed 14 Slides & 25 Ref badges) */}
+          <Reveal delay={0.1}>
+            <div className="surface-cyan flex items-center justify-between gap-4 px-4 py-3">
+              <div className="flex items-center gap-3">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                  <BookOpenCheck className="h-5 w-5" />
+                </div>
+                <div className="text-[12.5px] leading-snug text-slate-700">
+                  <div>
+                    <strong className="text-slate-900">Tác giả:</strong> {PROJECT_META.paperAuthors}
+                  </div>
+                  <div>
+                    <strong className="text-slate-900">Xuất bản:</strong> {PROJECT_META.journal}
+                  </div>
                 </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2 font-mono text-[11px] font-extrabold">
-                <span className="rounded-lg border border-sky-200 bg-sky-50 px-2.5 py-1 text-sky-800">
-                  <AnimatedNumber value={14} /> Slides
-                </span>
-                <span className="rounded-lg border border-orange-200 bg-orange-50 px-2.5 py-1 text-orange-800">
-                  <AnimatedNumber value={PROJECT_META.referencesCount} /> Tài liệu
-                </span>
-              </div>
+              <span className="shrink-0 whitespace-nowrap rounded-lg border border-sky-200 bg-white px-3 py-1 font-mono text-[11px] font-bold text-sky-800">
+                DOI: {PROJECT_META.doi}
+              </span>
             </div>
           </Reveal>
 
-          {/* 3-Step Visual Story Roadmap */}
-          <SpotlightCard accent="slate" className="mt-3.5 p-4" delay={0.22} maxTilt={2.5}>
-            <div className="mb-2.5 flex items-center justify-between">
-              <span className="font-mono text-[11px] font-extrabold uppercase tracking-wider text-slate-800">
-                Lộ trình Giải mã Bài báo (3 Chặng Trực quan)
+          {/* Rich Presenter-Ready Executive Summary Card */}
+          <SpotlightCard accent="slate" className="p-4" delay={0.16}>
+            <div className="mb-2.5 flex items-center justify-between border-b border-slate-100 pb-2">
+              <span className="inline-flex items-center gap-2 font-mono text-[11.5px] font-extrabold uppercase tracking-wider text-slate-800">
+                <ShieldAlert className="h-4 w-4 text-orange-600" />
+                <span>Trọng tâm Phân tích &amp; Phản biện Báo cáo</span>
               </span>
-              <span className="rounded-md bg-slate-100 px-2.5 py-0.5 font-mono text-[10.5px] font-bold text-slate-600">
-                Bản gốc + Kiểm chứng độc lập
+              <span className="font-mono text-[11px] font-bold text-slate-500">
+                Khung trình bày 9 phần chuẩn học thuật
               </span>
             </div>
 
-            <div className="grid grid-cols-3 gap-2.5">
-              {SCOPE_TILES.map((t) => {
-                const Icon = t.icon;
-                return (
-                  <div
-                    key={t.step}
-                    className="flex flex-col justify-between rounded-xl border border-slate-200 border-b-[3px] border-b-slate-300 bg-white px-3 py-2.5 shadow-sm"
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className={`rounded-md border px-2 py-0.5 font-mono text-[9.5px] font-extrabold ${t.accent}`}>
-                        {t.step}
-                      </span>
-                      <Icon className="h-4 w-4 text-slate-600" />
-                    </div>
-                    <div className="mt-2 font-display text-[13.5px] font-extrabold text-slate-900">
-                      {t.title}
-                    </div>
-                    <div className="mt-0.5 text-[11px] leading-snug text-slate-600">{t.desc}</div>
-                  </div>
-                );
-              })}
+            <div className="space-y-2.5">
+              {REPORT_PILLARS.map((p) => (
+                <div key={p.lead} className="flex items-start gap-2.5 text-[12.5px] leading-relaxed text-slate-700">
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                  <p className="text-pretty-vi">
+                    <strong className="text-slate-900">{p.lead}</strong> {p.body}
+                  </p>
+                </div>
+              ))}
             </div>
           </SpotlightCard>
         </div>
 
-        {/* Right 3D Isometric Architecture Platform (5 cols) */}
-        <div className="col-span-5 flex h-full flex-col items-center justify-center">
-          <div className="sim-stage-frame flex w-[472px] flex-col overflow-hidden p-1.5">
-            <div className="h-[434px] w-full overflow-hidden rounded-xl bg-[#F8FAFF]">
+        {/* Right Realistic 3D Isometric Hadoop Cluster Diorama (5 cols) */}
+        <div className="col-span-5 flex h-full items-center justify-center">
+          <div className="sim-stage-frame h-[476px] w-[476px] overflow-hidden p-1.5">
+            <div className="h-full w-full overflow-hidden rounded-xl bg-[#F8FAFD]">
               <Player
                 ref={playerRef}
                 component={CoverHadoopHero25D}
-                durationInFrames={240}
+                durationInFrames={180}
                 compositionWidth={640}
                 compositionHeight={640}
                 fps={30}
                 initiallyMuted
-                loop={false}
-                moveToBeginningWhenEnded={false}
+                loop
                 autoPlay={isPlaying}
                 style={{ width: '100%', height: '100%' }}
               />
-            </div>
-            <div className="mt-1.5 flex items-center justify-between rounded-xl border border-slate-200 bg-slate-100/90 px-3 py-1">
-              <span className="font-mono text-[10.5px] font-bold text-slate-600">
-                Mô hình 3D: NCDC 1907 → Hadoop Lai hóa → 12 Cụm
-              </span>
-              <button
-                type="button"
-                onClick={() => {
-                  playerRef.current?.seekTo(0);
-                  playerRef.current?.play();
-                }}
-                title="Phát lại minh họa (1 lần)"
-                className="keycap-3d inline-flex items-center gap-1 rounded-lg border border-slate-300 border-b-slate-400 bg-white px-2.5 py-0.5 font-mono text-[10.5px] font-extrabold text-slate-800 transition hover:bg-slate-50"
-              >
-                <RotateCcw className="h-3 w-3 text-sky-600" />
-                <span>Phát lại</span>
-              </button>
             </div>
           </div>
         </div>
       </div>
 
-      {/* Footer HUD (Zero Presenter Names) */}
-      <footer className="relative z-10 flex items-center justify-between border-t border-slate-300/75 pt-2 font-mono text-[11px] text-slate-500">
+      {/* Clean Footer HUD (Zero Presenter Names) */}
+      <footer className="relative z-10 flex items-center justify-between border-t border-slate-300/70 pt-2 font-mono text-[11px] text-slate-500">
         <span className="font-bold text-slate-800">{PROJECT_META.school}</span>
-        <span>DOI: {PROJECT_META.doi} • {PROJECT_META.locationYear}</span>
+        <span>Big Data Mining &amp; Analytics (2019) · {PROJECT_META.locationYear}</span>
       </footer>
     </div>
   );

@@ -29,13 +29,13 @@ export const Slide02Problem: React.FC<Props> = ({ slide, totalSlides, isPlaying 
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
       <div className="flex h-full flex-col justify-between gap-3">
-        {/* Top 2.5D/3D Isometric Server Duel */}
+        {/* Top 2.5D/3D Isometric Server Duel (Fixed Bezier Line-Dot Sync) */}
         <div className="sim-stage-frame relative overflow-hidden p-1.5">
-          <div className="h-[296px] w-full overflow-hidden rounded-xl">
+          <div className="h-[268px] w-full overflow-hidden rounded-xl">
             <Player
               ref={playerRef}
               component={BigDataBottleneck25D}
-              durationInFrames={240}
+              durationInFrames={200}
               compositionWidth={1180}
               compositionHeight={335}
               fps={30}
@@ -52,7 +52,7 @@ export const Slide02Problem: React.FC<Props> = ({ slide, totalSlides, isPlaying 
               playerRef.current?.seekTo(0);
               playerRef.current?.play();
             }}
-            title="Phát lại minh họa (1 lần)"
+            title="Phát lại minh họa"
             className="keycap-3d absolute right-4 top-3 inline-flex items-center gap-1 rounded-lg border border-slate-300 border-b-slate-400 bg-white px-2.5 py-1 font-mono text-[10.5px] font-extrabold text-slate-800 transition hover:bg-slate-50"
           >
             <RotateCcw className="h-3 w-3 text-sky-600" />
@@ -60,72 +60,81 @@ export const Slide02Problem: React.FC<Props> = ({ slide, totalSlides, isPlaying 
           </button>
         </div>
 
-        {/* Bottom 3 Crystal-Clear 2.5D Story Cards */}
+        {/* Bottom 3 Rich Presenter-Ready Cards (Zero Empty Whitespace) */}
         <div className="grid flex-1 grid-cols-12 gap-4">
-          {/* Card 1: Why RDBMS fails */}
+          {/* Card 1: Infrastructure Bottleneck */}
           <SpotlightCard accent="crimson" className="col-span-4 p-4" delay={0.05}>
-            <div className="flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="rounded-md bg-rose-100 px-2 py-0.5 font-mono text-[10.5px] font-extrabold text-rose-800">
-                  1. VẤN ĐỀ HẠ TẦNG
-                </span>
-                <ServerCrash className="h-4 w-4 text-rose-600" />
+            <div className="flex h-full flex-col justify-start gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-[14.5px] font-extrabold text-slate-900">
+                  1. Điểm nghẽn RDBMS đơn nút
+                </h3>
+                <ServerCrash className="h-4 w-4 shrink-0 text-rose-600" />
               </div>
-              <div className="mt-1 font-display text-[15px] font-extrabold text-slate-900">
-                1 Máy RDBMS không gánh nổi ZB
-              </div>
-              <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-700">
-                Dữ liệu phình từ <strong>GB → ZB</strong> kèm 6 thách thức (tốc độ, nhiễu, chất lượng...) làm máy chủ cơ sở dữ liệu đơn lẻ nghẽn cứng đầu đọc/ghi.
-              </p>
+              <ul className="space-y-1.5 text-[12px] leading-relaxed text-slate-700">
+                <li>
+                  • <strong>Bùng nổ quy mô (GB → ZB):</strong> Dữ liệu phi cấu trúc vượt xa khả năng mở rộng dọc của 1 máy chủ đơn lẻ.
+                </li>
+                <li>
+                  • <strong>6 thách thức Big Data:</strong> Quy mô, tốc độ sinh dữ liệu, tính đa dạng, nhiễu đo, lưu trữ phân tán và tốc độ truy vấn.
+                </li>
+                <li>
+                  • <strong>Nhu cầu Hadoop:</strong> Dùng HDFS lưu phân mảnh và MapReduce đẩy tính toán tới từng nút dữ liệu.
+                </li>
+              </ul>
             </div>
           </SpotlightCard>
 
-          {/* Card 2: The Clustering Dilemma (Visual Duel) */}
-          <SpotlightCard accent="cyan" className="col-span-4 p-4" delay={0.11}>
-            <div className="flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="rounded-md bg-sky-100 px-2 py-0.5 font-mono text-[10.5px] font-extrabold text-sky-800">
-                  2. THẾ KẸT THUẬT TOÁN
-                </span>
-                <Scale className="h-4 w-4 text-sky-600" />
+          {/* Card 2: Clustering Algorithm Dilemma */}
+          <SpotlightCard accent="cyan" className="col-span-4 p-4" delay={0.1}>
+            <div className="flex h-full flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-[14.5px] font-extrabold text-slate-900">
+                  2. Thế kẹt k-means ↔ Hierarchical
+                </h3>
+                <Scale className="h-4 w-4 shrink-0 text-sky-600" />
               </div>
-              <div className="mt-1.5 grid grid-cols-2 gap-2">
-                <div className="rounded-xl border border-sky-200 bg-white p-2">
-                  <div className="font-mono text-[11px] font-extrabold text-sky-700">k-means</div>
-                  <div className="mt-0.5 text-[11px] leading-tight text-slate-700">
-                    Chạy nhanh (5s) nhưng <strong>bắt đoán trước k</strong>.
-                  </div>
+              <div className="grid grid-cols-2 gap-2 text-[11.5px] leading-snug">
+                <div className="rounded-xl border border-sky-200 bg-white p-2.5">
+                  <div className="font-mono text-[11px] font-extrabold text-sky-700">k-means (Tĩnh)</div>
+                  <p className="mt-1 text-slate-700">
+                    Chạy nhanh <code>O(n·k·t)</code> (5s), nhưng phải <strong>đoán trước số cụm k</strong> và nhạy cảm với tâm khởi tạo.
+                  </p>
                 </div>
-                <div className="rounded-xl border border-emerald-200 bg-white p-2">
-                  <div className="font-mono text-[11px] font-extrabold text-emerald-700">Hierarchical</div>
-                  <div className="mt-0.5 text-[11px] leading-tight text-slate-700">
-                    Tự tìm số cụm nhưng <strong>chậm bậc hai O(n²)</strong>.
-                  </div>
+                <div className="rounded-xl border border-emerald-200 bg-white p-2.5">
+                  <div className="font-mono text-[11px] font-extrabold text-emerald-700">Hierarchical (Động)</div>
+                  <p className="mt-1 text-slate-700">
+                    Tự gom theo cây không cần đoán k, nhưng <strong>quá chậm O(N³)</strong> và ngốn bộ nhớ <code>O(N²)</code>.
+                  </p>
                 </div>
+              </div>
+              <div className="text-[11.5px] font-semibold text-sky-900">
+                → Tác giả cho rằng chạy đơn lẻ từng thuật toán đều bỏ sót cụm hoặc quá chậm.
               </div>
             </div>
           </SpotlightCard>
 
-          {/* Card 3: Hybrid Idea + Abstract Blindspot */}
-          <SpotlightCard accent="ember" className="col-span-4 p-4" delay={0.17}>
-            <div className="flex h-full flex-col justify-between">
-              <div className="flex items-center justify-between">
-                <span className="rounded-md bg-orange-100 px-2 py-0.5 font-mono text-[10.5px] font-extrabold text-orange-800">
-                  3. ĐỘNG LỰC &amp; ĐIỂM MÙ
-                </span>
-                <GitMerge className="h-4 w-4 text-orange-600" />
+          {/* Card 3: Hybrid Motivation & Abstract Blindspot */}
+          <SpotlightCard accent="ember" className="col-span-4 p-4" delay={0.15}>
+            <div className="flex h-full flex-col justify-between gap-2">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-display text-[14.5px] font-extrabold text-slate-900">
+                  3. Động lực Lai hóa &amp; Điểm mù
+                </h3>
+                <GitMerge className="h-4 w-4 shrink-0 text-orange-600" />
               </div>
-              <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="font-display text-[15px] font-extrabold text-slate-900">
-                  Ghép lai trên Hadoop
-                </span>
-                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-extrabold text-amber-800">
-                  <AlertTriangle className="h-3 w-3" /> Chậm 11s
-                </span>
+              <ul className="space-y-1.5 text-[12px] leading-relaxed text-slate-700">
+                <li>
+                  • <strong>Ý tưởng đề xuất:</strong> Chạy k-means trước để gom nhanh nhóm đầu, sau đó dùng Hierarchical gom phần dữ liệu còn lại.
+                </li>
+                <li>
+                  • <strong>Kỳ vọng công bố:</strong> Phủ đủ 12/12 cụm tháng trên tập NCDC 1907 và nâng điểm F-measure lên <strong>0.90</strong>.
+                </li>
+              </ul>
+              <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-2.5 py-1.5 text-[11.5px] font-semibold text-amber-900">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0 text-amber-600" />
+                <span>Abstract không nêu việc bản lai chạy chậm nhất (11s &gt; 9s &gt; 5s).</span>
               </div>
-              <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-700">
-                Dùng k-means chạy trước rồi Hierarchical phủ phần thiếu. Tuy nhiên Abstract giấu nhẹm việc bản lai <strong>chạy chậm nhất (11s)</strong>.
-              </p>
             </div>
           </SpotlightCard>
         </div>

@@ -5,6 +5,10 @@ import { MONTH_DATA_1907 } from '../../data/deckData';
 export const MonthUnionHashMap25D: React.FC = () => {
   const frame = useCurrentFrame();
 
+  const loopFadeIn = interpolate(frame, [0, 12], [0.3, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const loopFadeOut = interpolate(frame, [248, 260], [1, 0.3], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const stageOpacity = Math.min(loopFadeIn, loopFadeOut);
+
   const kmAlpha = interpolate(frame, [0, 35], [0.4, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const hierAlpha = interpolate(frame, [55, 90], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const dedupAlpha = interpolate(frame, [115, 145], [0.35, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
@@ -18,7 +22,7 @@ export const MonthUnionHashMap25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 1180 335" width="100%" height="100%">
+      <svg viewBox="0 0 1180 335" width="100%" height="100%" style={{ opacity: stageOpacity }}>
         <text x="22" y="28" fill="#0F172A" fontSize="14.5" fontWeight="800">
           Giải Mã Trực Quan 2.5D (Hình 9, 10, 11): Vì Sao Hybrid Ra Đúng 1.095 Dòng Của 12 Tháng?
         </text>

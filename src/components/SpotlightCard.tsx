@@ -42,7 +42,7 @@ export const SpotlightCard: React.FC<SpotlightCardProps> = ({
   className = '',
   accent = 'slate',
   delay = 0,
-  maxTilt = 3.8,
+  maxTilt = 1.8,
   onClick,
   asButton = false,
 }) => {

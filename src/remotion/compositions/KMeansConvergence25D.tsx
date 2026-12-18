@@ -22,6 +22,10 @@ const CLUSTER_B = [
 export const KMeansConvergence25D: React.FC = () => {
   const frame = useCurrentFrame();
 
+  const loopFadeIn = interpolate(frame, [0, 12], [0.25, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const loopFadeOut = interpolate(frame, [248, 260], [1, 0.25], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  const stageOpacity = Math.min(loopFadeIn, loopFadeOut);
+
   const assignAlpha = interpolate(frame, [55, 80], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const moveProgress = interpolate(frame, [115, 175], [0, 1], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
   const easedMove = 1 - Math.pow(1 - moveProgress, 3);
@@ -69,7 +73,7 @@ export const KMeansConvergence25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 640 410" width="100%" height="100%">
+      <svg viewBox="0 0 640 410" width="100%" height="100%" style={{ opacity: stageOpacity }}>
         <defs>
           <radialGradient id="sphereBlue" cx="35%" cy="30%" r="65%">
             <stop offset="0%" stopColor="#BAE6FD" />

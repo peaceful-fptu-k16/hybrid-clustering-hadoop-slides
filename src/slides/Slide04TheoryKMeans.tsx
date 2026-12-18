@@ -3,7 +3,7 @@ import { AlertOctagon, CheckCircle2, Compass, Sigma, TriangleAlert } from 'lucid
 import { SlideMeta } from '../data/deckData';
 import { SlideChrome } from '../components/SlideChrome';
 import { SpotlightCard } from '../components/SpotlightCard';
-import { InteractiveSimulationStage, SimStep } from '../components/InteractiveSimulationStage';
+import { InteractiveSimulationStage } from '../components/InteractiveSimulationStage';
 import { KMeansConvergence25D } from '../remotion/compositions/KMeansConvergence25D';
 
 interface Props {
@@ -12,102 +12,102 @@ interface Props {
   isPlaying: boolean;
 }
 
-const KMEANS_STEPS: SimStep[] = [
-  { id: 'b1', label: 'B1 Đặt thử 2 tâm', frame: 20, summary: 'Thả ngẫu nhiên 2 ghim tâm C₁, C₂', accentColor: '#475569' },
-  { id: 'b2', label: 'B2 Chia nhóm', frame: 85, summary: 'Điểm gần tâm nào thì thuộc về nhóm đó', accentColor: '#0284C7' },
-  { id: 'b3', label: 'B3 Dời tâm', frame: 145, summary: 'Kéo tâm về đúng chính giữa (trung bình) nhóm', accentColor: '#EA580C' },
-  { id: 'b4', label: 'B4 Hội tụ (Hình 1)', frame: 215, summary: 'Tâm đứng yên tại (0,0) & (1,1)', accentColor: '#059669' },
-];
-
 export const Slide04TheoryKMeans: React.FC<Props> = ({ slide, totalSlides, isPlaying }) => {
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
       <div className="grid h-full grid-cols-12 gap-5">
-        {/* Left 7 Cols: 2.5D Interactive 4-Step Lloyd Walkthrough */}
-        <div className="col-span-7 flex h-full flex-col justify-between gap-2.5">
+        {/* Left 6.5 -> 7 Cols: Continuous Seamless Looping k-means Diagram (No Step Bar / Replay) */}
+        <div className="col-span-7 flex h-full flex-col justify-between gap-3">
           <InteractiveSimulationStage
             component={KMeansConvergence25D}
-            durationInFrames={240}
+            durationInFrames={260}
             compositionWidth={640}
             compositionHeight={410}
             isPlaying={isPlaying}
-            steps={KMEANS_STEPS}
-            playerHeightClass="h-[382px]"
+            loop
+            hideControls
+            playerHeightClass="h-[422px]"
           />
 
-          <div className="surface-cyan flex items-center justify-between px-4 py-2">
-            <div className="flex items-center gap-2 text-[12px] font-bold text-sky-950">
+          <div className="surface-cyan flex items-center justify-between gap-4 px-4 py-2.5 text-[12px]">
+            <div className="flex items-center gap-2 font-semibold text-sky-950">
               <Sigma className="h-4 w-4 shrink-0 text-sky-600" />
               <span>
-                Nguyên lý: Tối thiểu tổng bình phương khoảng cách từ điểm tới tâm cụm (<code>WCSS</code>)
+                <strong>Hàm mục tiêu WCSS:</strong> Tối thiểu hóa tổng bình phương khoảng cách Euclidean từ mỗi điểm tới tâm cụm gần nhất.
               </span>
             </div>
-            <span className="whitespace-nowrap rounded-lg bg-sky-100 px-2.5 py-0.5 font-mono text-[10.5px] font-extrabold text-sky-800">
-              Tốc độ tuyến tính O(n)
+            <span className="shrink-0 whitespace-nowrap rounded-md bg-sky-100 px-2.5 py-0.5 font-mono text-[11px] font-extrabold text-sky-800">
+              Chi phí O(n·k·t)
             </span>
           </div>
         </div>
 
-        {/* Right 5 Cols: Pros/Cons + Clear "Sai vs Đúng" Theory Audits */}
+        {/* Right 5 Cols: Rich Presenter-Ready Mechanics + Hybrid Logic Critique */}
         <div className="col-span-5 flex h-full flex-col justify-between gap-3">
           <div className="grid grid-cols-2 gap-3">
             <SpotlightCard accent="emerald" className="p-3.5" delay={0.05}>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10.5px] font-extrabold uppercase text-emerald-700">Điểm mạnh</span>
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10.5px] font-extrabold uppercase text-emerald-700">Ưu điểm chính</span>
                 <CheckCircle2 className="h-4 w-4 text-emerald-600" />
               </div>
-              <div className="mt-1 font-display text-[16px] font-extrabold text-slate-900">Chạy rất nhanh</div>
-              <p className="mt-1 text-[11.5px] leading-snug text-slate-600">
-                Chi phí <code>O(n·k·t)</code> tăng bậc nhất theo số dòng dữ liệu <code>n</code>.
+              <div className="mt-1 font-display text-[14.5px] font-extrabold text-slate-900">Tốc độ tuyến tính O(n)</div>
+              <p className="mt-1 text-pretty-vi text-[11.5px] leading-relaxed text-slate-600">
+                Hội tụ nhanh qua 4 bước Lloyd, dễ song song hóa Mapper–Reducer khi kích thước dữ liệu tăng lớn.
               </p>
             </SpotlightCard>
 
             <SpotlightCard accent="amber" className="p-3.5" delay={0.1}>
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-[10.5px] font-extrabold uppercase text-amber-800">Điểm yếu thật</span>
+              <div className="flex items-center justify-between gap-1">
+                <span className="font-mono text-[10.5px] font-extrabold uppercase text-amber-800">Hạn chế thực sự</span>
                 <Compass className="h-4 w-4 text-amber-600" />
               </div>
-              <div className="mt-1 font-display text-[16px] font-extrabold text-slate-900">Phải đoán trước k</div>
-              <p className="mt-1 text-[11.5px] leading-snug text-slate-600">
-                Đặt tâm ban đầu xấu hoặc có điểm nhiễu (outlier) sẽ làm lệch cụm.
+              <div className="mt-1 font-display text-[14.5px] font-extrabold text-slate-900">Phụ thuộc số cụm k</div>
+              <p className="mt-1 text-pretty-vi text-[11.5px] leading-relaxed text-slate-600">
+                Phải chọn trước <code>k</code>; dễ rơi vào cực trị cục bộ khi đặt tâm khởi tạo xấu hoặc có nhiễu ngoại lai.
               </p>
             </SpotlightCard>
           </div>
 
-          {/* Critique 1: Sai vs Đúng */}
-          <SpotlightCard accent="crimson" className="flex-1 p-3.5" delay={0.16}>
-            <div className="flex h-full flex-col justify-between">
-              <div className="flex items-center gap-2 font-mono text-[10.5px] font-extrabold uppercase text-rose-700">
-                <AlertOctagon className="h-4 w-4" />
-                <span>Phát hiện Lỗi 1 · Định nghĩa ngược nghĩa (Mục 2, tr. 241)</span>
+          {/* Critique 1: Inverted Definition */}
+          <SpotlightCard accent="crimson" className="p-3.5" delay={0.15}>
+            <div className="flex items-center gap-2 font-mono text-[10.5px] font-extrabold uppercase text-rose-700">
+              <AlertOctagon className="h-4 w-4 shrink-0" />
+              <span>Lỗi 1 · Định nghĩa ngược bản chất (Mục 2, tr. 241)</span>
+            </div>
+            <div className="mt-2 grid grid-cols-2 gap-2.5 text-[11.5px] leading-snug">
+              <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-2.5">
+                <div className="font-extrabold text-rose-700">❌ Bản gốc in sai:</div>
+                <p className="mt-0.5 text-slate-700">
+                  Các điểm cùng 1 cụm lại <strong>“very different”</strong> (rất khác nhau).
+                </p>
               </div>
-              <div className="my-1.5 grid grid-cols-2 gap-2 text-[11.5px]">
-                <div className="rounded-xl border border-rose-200 bg-rose-50/80 p-2">
-                  <div className="font-extrabold text-rose-700">❌ Bài báo in sai:</div>
-                  <div className="mt-0.5 text-slate-700">
-                    Điểm cùng cụm <strong>“very different”</strong> (rất khác nhau).
-                  </div>
-                </div>
-                <div className="rounded-xl border border-emerald-200 bg-emerald-50/80 p-2">
-                  <div className="font-extrabold text-emerald-700">✓ Bản chất đúng:</div>
-                  <div className="mt-0.5 text-slate-700">
-                    Điểm cùng cụm phải <strong>rất giống nhau</strong> (similar).
-                  </div>
-                </div>
+              <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
+                <div className="font-extrabold text-emerald-700">✓ Bản chất toán học:</div>
+                <p className="mt-0.5 text-slate-700">
+                  Điểm cùng cụm phải <strong>rất tương đồng</strong> (high intra-cluster similarity).
+                </p>
               </div>
             </div>
           </SpotlightCard>
 
-          {/* Critique 2: No Unclustered Points */}
-          <SpotlightCard accent="ember" className="flex-1 p-3.5" delay={0.22}>
-            <div className="flex h-full flex-col justify-center">
+          {/* Critique 2: Deep Hybrid Logic Flaw */}
+          <SpotlightCard accent="ember" className="flex-1 p-3.5" delay={0.2}>
+            <div className="flex h-full flex-col justify-start gap-2">
               <div className="flex items-center gap-2 font-mono text-[10.5px] font-extrabold uppercase text-orange-700">
-                <TriangleAlert className="h-4 w-4" />
-                <span>Phát hiện Lỗi 2 · Hiểu nhầm rằng k-means “bỏ sót điểm”</span>
+                <TriangleAlert className="h-4 w-4 shrink-0" />
+                <span>Lỗi 2 · Lỗ hổng Hybrid Logic: “k-means để sót điểm”</span>
               </div>
-              <p className="mt-1.5 text-pretty-vi text-[12px] leading-snug text-slate-700">
-                Tác giả nói k-means để sót nhiều điểm ngoài cụm nên phải gọi Hierarchical gom tiếp. Thực tế toán học: <strong>mọi điểm luôn được chia về 1 tâm gần nhất</strong> — việc sót 7 tháng là do code lọc riêng của tác giả.
-              </p>
+              <ul className="space-y-1.5 text-pretty-vi text-[12px] leading-relaxed text-slate-700">
+                <li>
+                  • <strong>Toán học chuẩn:</strong> k-means <strong>luôn gán 100% điểm dữ liệu</strong> vào một tâm cụm gần nhất (phân hoạch kín toàn không gian Voronoi).
+                </li>
+                <li>
+                  • <strong>Thiếu ngưỡng ngoại lai:</strong> Chỉ có thể bỏ sót điểm nếu định nghĩa <em>ngưỡng cắt khoảng cách (outlier threshold)</em> — nhưng bài báo <strong>không hề nêu tham số hay công thức ngưỡng nào</strong>.
+                </li>
+                <li>
+                  • <strong>Hệ quả:</strong> Điều kiện rẽ nhánh <em>“nếu dữ liệu chưa thuộc cụm nào thì chuyển sang Hierarchical”</em> là vô nghĩa về mặt thuật toán.
+                </li>
+              </ul>
             </div>
           </SpotlightCard>
         </div>

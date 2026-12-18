@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { AlertOctagon, BarChart3, CheckCircle2, Sigma } from 'lucide-react';
+import { AlertOctagon, BarChart3, CheckCircle2, Scale, Sigma } from 'lucide-react';
 import { BENCHMARK_METRICS, SlideMeta } from '../data/deckData';
 import { SlideChrome } from '../components/SlideChrome';
 import { SpotlightCard } from '../components/SpotlightCard';
@@ -11,7 +11,7 @@ interface Props {
 }
 
 const CHARTS = [
-  { title: 'Hình 5 · Precision', sub: 'Độ chính xác báo cáo', key: 'precision' as const },
+  { title: 'Hình 5 · Precision', sub: 'Tỉ lệ cụm báo cáo', key: 'precision' as const },
   { title: 'Hình 6 · Recall', sub: 'Độ phủ hồi tưởng', key: 'recall' as const },
   { title: 'Hình 7 · F-measure', sub: 'Trung bình điều hòa F₁', key: 'fMeasure' as const },
 ];
@@ -23,45 +23,43 @@ const BAR_PALETTE = [
 ];
 
 const MONTH_COVERAGE_PROOF = [
-  { name: 'k-means', months: 5, calc: '5 ÷ 12 tháng = 0.416', rep: '0.41', activeBg: 'bg-sky-500' },
-  { name: 'Hierarchical', months: 8, calc: '8 ÷ 12 tháng = 0.666', rep: '0.66', activeBg: 'bg-emerald-500' },
-  { name: 'Hybrid (Lai)', months: 12, calc: '12 ÷ 12 tháng = 1.00', rep: '0.99', activeBg: 'bg-orange-500' },
+  { name: 'k-means', months: 5, calc: '5 ÷ 12 = 0.416', rep: '0.41', activeBg: 'bg-sky-500' },
+  { name: 'Hierarchical', months: 8, calc: '8 ÷ 12 = 0.666', rep: '0.66', activeBg: 'bg-emerald-500' },
+  { name: 'Hybrid (Lai)', months: 12, calc: '12 ÷ 12 = 1.00', rep: '0.99', activeBg: 'bg-orange-500' },
 ];
 
 export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides }) => {
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
       <div className="grid h-full grid-cols-12 gap-5">
-        {/* Left 7 Cols: 3 True 2.5D Isometric Extruded Column Charts */}
-        <div className="col-span-7 flex h-full flex-col justify-between gap-3.5">
-          <div className="grid flex-1 grid-cols-3 gap-3.5">
+        {/* Left 7 Cols: 3 Isometric 3D Column Charts + Unsupervised vs Supervised Critique (Flaw #3) */}
+        <div className="col-span-7 flex h-full flex-col justify-between gap-3">
+          <div className="grid grid-cols-3 gap-3">
             {CHARTS.map((ch, cIdx) => (
-              <SpotlightCard key={ch.title} accent="slate" className="flex flex-col justify-between p-3.5" delay={cIdx * 0.07}>
+              <SpotlightCard key={ch.title} accent="slate" className="flex flex-col justify-between p-3" delay={cIdx * 0.06}>
                 <div>
                   <div className="flex items-center justify-between">
                     <span className="font-display text-[13px] font-extrabold text-slate-900">{ch.title}</span>
-                    <BarChart3 className="h-4 w-4 text-slate-400" />
+                    <BarChart3 className="h-3.5 w-3.5 text-slate-400" />
                   </div>
                   <div className="text-[11px] font-medium text-slate-500">{ch.sub}</div>
                 </div>
 
-                {/* Isometric 3D SVG Bar Chart */}
-                <div className="my-2 overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFF] p-1">
-                  <svg viewBox="0 0 200 195" className="h-[222px] w-full">
-                    {/* Floor Platform */}
-                    <polygon points="14,166 186,166 194,158 22,158" fill="#E2E8F0" />
-                    {[48, 88, 128].map((gy) => (
+                <div className="mt-1.5 overflow-hidden rounded-xl border border-slate-200 bg-[#F8FAFD] p-1">
+                  <svg viewBox="0 0 200 185" className="h-[188px] w-full">
+                    <polygon points="14,158 186,158 194,150 22,150" fill="#E2E8F0" />
+                    {[42, 82, 122].map((gy) => (
                       <line key={gy} x1="18" y1={gy} x2="188" y2={gy} stroke="#E2E8F0" strokeDasharray="3 3" />
                     ))}
 
                     {BENCHMARK_METRICS.map((m, mIdx) => {
                       const val = m[ch.key];
                       const pal = BAR_PALETTE[mIdx];
-                      const maxH = 118;
+                      const maxH = 112;
                       const barH = Math.max(12, Math.round(val * maxH));
                       const x = 26 + mIdx * 54;
                       const w = 30;
-                      const baseY = 164;
+                      const baseY = 156;
                       const topY = baseY - barH;
                       const dx = 9;
                       const dy = -6;
@@ -69,30 +67,26 @@ export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides
                       return (
                         <motion.g
                           key={m.algorithm}
-                          initial={{ opacity: 0, y: 18 }}
+                          initial={{ opacity: 0, y: 16 }}
                           animate={{ opacity: 1, y: 0 }}
-                          transition={{ duration: 0.6, delay: 0.12 + mIdx * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                          transition={{ duration: 0.55, delay: 0.1 + mIdx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                         >
-                          {/* Front 3D Face */}
                           <rect x={x} y={topY} width={w} height={barH} fill={pal.front} stroke="#FFFFFF" strokeWidth="0.8" />
-                          {/* Right Shaded Wall */}
                           <polygon
                             points={`${x + w},${topY} ${x + w + dx},${topY + dy} ${x + w + dx},${baseY + dy} ${x + w},${baseY}`}
                             fill={pal.side}
                             stroke="#FFFFFF"
                             strokeWidth="0.8"
                           />
-                          {/* Top Isometric Bevel */}
                           <polygon
                             points={`${x},${topY} ${x + dx},${topY + dy} ${x + w + dx},${topY + dy} ${x + w},${topY}`}
                             fill={pal.top}
                             stroke="#FFFFFF"
                             strokeWidth="0.8"
                           />
-                          {/* Value Label */}
                           <text
                             x={x + w / 2 + 3}
-                            y={topY - 11}
+                            y={topY - 10}
                             textAnchor="middle"
                             fill="#0F172A"
                             fontSize="12.5"
@@ -101,10 +95,9 @@ export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides
                           >
                             {val.toFixed(2)}
                           </text>
-                          {/* Algo Label */}
                           <text
                             x={x + w / 2}
-                            y="184"
+                            y="175"
                             textAnchor="middle"
                             fill={pal.side}
                             fontSize="10.5"
@@ -121,55 +114,74 @@ export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides
             ))}
           </div>
 
-          <SpotlightCard accent="emerald" className="px-4 py-3" delay={0.24}>
-            <div className="flex items-center justify-between gap-3 text-[12px]">
-              <div className="flex items-center gap-2 font-semibold text-emerald-950">
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-                <span>
-                  <strong>Kiểm tra công thức F₁ = 2·P·R / (P + R):</strong> Cả 3 cột F-measure (<strong>0.30 · 0.56 · 0.90</strong>) đều được tác giả tính toán <strong>khớp chính xác 100%</strong> từ P và R.
+          {/* Flaw #3: Unsupervised Clustering vs Supervised Classification Metrics */}
+          <SpotlightCard accent="violet" className="flex-1 p-3.5" delay={0.18}>
+            <div className="flex h-full flex-col justify-start gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10.5px] font-extrabold uppercase text-violet-800">
+                  <Scale className="h-4 w-4 shrink-0 text-violet-600" />
+                  <span>Sai lệch Thước đo: Dùng chỉ số Có giám sát cho Học Không giám sát</span>
                 </span>
+                <span className="shrink-0 inline-flex items-center gap-1 rounded-md bg-emerald-100 px-2 py-0.5 font-mono text-[10px] font-extrabold text-emerald-800">
+                  <CheckCircle2 className="h-3 w-3" /> F₁ khớp
+                </span>
+              </div>
+
+              <div className="grid flex-1 grid-cols-2 gap-3 text-[11.8px] leading-relaxed">
+                <div className="rounded-xl border border-emerald-200 bg-emerald-50/70 p-2.5">
+                  <div className="font-mono text-[10.5px] font-extrabold uppercase text-emerald-800">
+                    ✓ Chuẩn Học Không giám sát (Clustering)
+                  </div>
+                  <p className="mt-1 text-slate-700">
+                    Bắt buộc đánh giá độ gắn kết nội tại bằng <strong>Silhouette Score</strong>, <strong>Davies–Bouldin (DBI)</strong>, <strong>Calinski–Harabasz</strong> hoặc tổng sai số <strong>SSE</strong>.
+                  </p>
+                </div>
+                <div className="rounded-xl border border-rose-200 bg-rose-50/70 p-2.5">
+                  <div className="font-mono text-[10.5px] font-extrabold uppercase text-rose-800">
+                    ❌ Cách bài báo áp dụng (Classification)
+                  </div>
+                  <p className="mt-1 text-slate-700">
+                    Dùng <strong>Precision, Recall, F-measure, Accuracy</strong> trên NCDC nhưng <strong>không giải thích nguồn Ground Truth</strong> để tính TP, FP, TN và FN.
+                  </p>
+                </div>
               </div>
             </div>
           </SpotlightCard>
         </div>
 
         {/* Right 5 Cols: Visual 12-Month Slot Proof of Custom Precision Formula */}
-        <SpotlightCard accent="crimson" className="col-span-5 flex flex-col justify-between p-5" delay={0.14}>
+        <SpotlightCard accent="crimson" className="col-span-5 flex flex-col justify-between p-4" delay={0.12}>
           <div>
             <div className="flex items-center gap-2 font-mono text-[11px] font-extrabold uppercase tracking-wider text-rose-700">
-              <AlertOctagon className="h-4 w-4" />
+              <AlertOctagon className="h-4 w-4 shrink-0" />
               <span>Giải mã Công thức Precision “Đếm Tháng” (Mục 5.1)</span>
             </div>
             <p className="mt-2 text-pretty-vi text-[12px] leading-relaxed text-slate-700">
-              Thay vì đo độ chính xác phân loại từng điểm, tác giả tự định nghĩa lại công thức ở trang 244 bằng <strong>tỷ lệ số cụm tìm được trên tổng 12 tháng</strong>:
+              Vì tập NCDC không có nhãn Ground Truth, tác giả tự định nghĩa lại công thức ở trang 244 bằng <strong>tỷ lệ số cụm tìm được trên tổng 12 tháng</strong>:
             </p>
 
-            <div className="keycap-3d my-3 flex items-center justify-center gap-2 rounded-xl border border-rose-300 border-b-rose-500 bg-white px-3 py-2.5 font-mono text-[12px] font-extrabold text-rose-800">
+            <div className="my-2.5 flex items-center justify-center gap-2 rounded-xl border border-rose-200 bg-white px-3 py-2 font-mono text-[12px] font-extrabold text-rose-800 shadow-sm">
               <Sigma className="h-4 w-4 text-rose-600" />
-              <span>Precision = Số tháng gom được ÷ 12 tháng</span>
+              <span>Precision = Clusters computed ÷ Actual clusters (12)</span>
             </div>
 
-            {/* Visual 12-Month Slot Meters! */}
             <div className="space-y-2.5">
               {MONTH_COVERAGE_PROOF.map((row) => (
-                <div key={row.name} className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+                <div key={row.name} className="rounded-xl border border-slate-200 bg-white p-2.5 shadow-sm">
                   <div className="flex items-center justify-between text-[12px]">
                     <span className="font-extrabold text-slate-900">{row.name}</span>
                     <div className="flex items-center gap-2">
                       <span className="font-mono text-[11.5px] text-slate-600">{row.calc}</span>
-                      <span className="rounded-md bg-rose-100 px-2 py-0.5 font-mono font-extrabold text-rose-700">
+                      <span className="rounded-md bg-rose-100 px-2 py-0.5 font-mono text-[11px] font-extrabold text-rose-700">
                         Báo ghi {row.rep}
                       </span>
                     </div>
                   </div>
-                  {/* 12 Visual Month Boxes */}
                   <div className="mt-2 grid grid-cols-12 gap-1">
                     {Array.from({ length: 12 }).map((_, mIdx) => (
                       <div
                         key={mIdx}
-                        className={`h-3 rounded-sm ${
-                          mIdx < row.months ? row.activeBg : 'bg-slate-200'
-                        }`}
+                        className={`h-3 rounded-sm ${mIdx < row.months ? row.activeBg : 'bg-slate-200'}`}
                       />
                     ))}
                   </div>
@@ -178,8 +190,8 @@ export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides
             </div>
           </div>
 
-          <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2 text-[11.5px] leading-snug text-rose-950">
-            <strong>Kết luận phản biện:</strong> Con số <code>0.99</code> thực chất chỉ nói rằng Hybrid <strong>gom đủ 12/12 tháng</strong>, không phản ánh độ tinh khiết của cụm nhiệt độ.
+          <div className="mt-2 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[11.8px] leading-relaxed text-rose-950">
+            <strong>Kết luận phản biện:</strong> Con số <code>0.99</code> chỉ phản ánh độ phủ <strong>12/12 tháng</strong> chứ không đánh giá chất lượng phân cụm nhiệt độ theo chuẩn không giám sát.
           </div>
         </SpotlightCard>
       </div>
