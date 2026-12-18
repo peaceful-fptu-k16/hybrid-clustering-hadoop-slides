@@ -63,7 +63,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Xin chào Thầy/Cô và các bạn. Hôm nay nhóm trình bày phân tích & phản biện chi tiết bài báo "A Novel Clustering Technique for Efficient Clustering of Big Data in Hadoop Ecosystem" (Kumar & Singh, 2019) theo khung 9 phần học thuật.',
+      'Xin chào Thầy/Cô và các bạn. Hôm nay nhóm trình bày phân tích & phản biện chi tiết bài báo Kumar & Singh (BDMA, 2019) theo khung 9 phần học thuật, chỉ rõ 4 nhóm lỗ hổng cốt lõi về kiến trúc Hadoop, bản chất thuật toán, thước đo không giám sát và Scalability.',
   },
   {
     id: 2,
@@ -76,7 +76,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Dữ liệu tăng từ GB lên ZB khiến DBMS/RDBMS truyền thống quá tải. Hai thuật toán phân cụm phổ biến đều có nhược điểm riêng: k-means tĩnh và cần chọn trước k; Hierarchical động nhưng chạy chậm O(n²). Tác giả đề xuất thuật toán lai kết hợp cả hai trên Hadoop.',
+      'Dữ liệu tăng từ GB lên ZB làm RDBMS đơn nút quá tải. k-means nhanh O(n·k·t) (5s) nhưng phải đoán trước k; Hierarchical không cần đoán k nhưng chậm O(N³) và tốn RAM O(N²). Tác giả đề xuất thuật toán lai trên Hadoop nhưng Abstract không nêu việc bản lai chậm nhất (11s > 9s > 5s).',
   },
   {
     id: 3,
@@ -95,26 +95,26 @@ export const SLIDES: SlideMeta[] = [
     slug: 'theory-kmeans',
     section: '3. Related Theory (1/2)',
     title: 'Cơ sở Lý thuyết: Thuật toán k-means',
-    subtitle: 'Mô phỏng 4 bước Lloyd (Fig. 1), phân vùng Voronoi & phản biện định nghĩa',
+    subtitle: 'Mô phỏng Lloyd k-means (Fig. 1), phân vùng Voronoi & phản biện Hybrid Logic',
     durationSec: 65,
     theme: 'cyan',
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Slide minh họa chi tiết từng bước Lloyd k-means hội tụ về 2 tâm (0,0) và (1,1) như Hình 1. Đồng thời chỉ ra 2 lỗi lý thuyết quan trọng trong bản gốc: lỗi gõ nhầm "same cluster groups are very different" ở Mục 2 và nhận định sai rằng k-means chuẩn để sót điểm ngoài cụm.',
+      'Mô phỏng chạy lặp bên trái minh họa Lloyd k-means tối ưu WCSS với phân vùng Voronoi kín không gian. Cột phải chỉ rõ 2 lỗi: định nghĩa ngược “very different” (tr. 241) và lỗ hổng Hybrid Logic (k-means luôn gán 100% điểm, không có công thức outlier threshold).',
   },
   {
     id: 5,
     slug: 'theory-hierarchical',
     section: '3. Related Theory (2/2)',
     title: 'Cơ sở Lý thuyết: Phân cụm Phân cấp',
-    subtitle: 'Mô phỏng 4 bước Dendrogram Agglomerative O(n²) vs Divisive & dấu vết trích dẫn',
+    subtitle: 'Mô phỏng Dendrogram Agglomerative O(N³) vs Divisive, bẫy RAM O(N²) & dấu vết trích dẫn',
     durationSec: 60,
     theme: 'emerald',
     presenterIndex: 0,
     hasRemotion: true,
     speakerNotes:
-      'Phân cụm phân cấp xây dựng cây Dendrogram theo hai hướng bottom-up (Agglomerative) hoặc top-down (Divisive). Về phản biện, Hình 2 viết sai chính tả thành DENDOGRAM và lấy cây phát sinh chủng loại sinh học, còn phần hạn chế giữ nguyên thuật ngữ tin sinh học "expression patterns".',
+      'Bên phải là cây Dendrogram chạy lặp với lát cắt h*; bên trái phản biện độ phức tạp O(N³)/O(N² log N) và RAM O(N²) (~4.000 GB với 10⁶ điểm) không song song hóa ma trận khoảng cách trên MapReduce, kèm dấu vết tin sinh học (“DENDOGRAM”, “expression patterns”).',
   },
   {
     id: 6,
@@ -152,7 +152,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 1,
     hasRemotion: true,
     speakerNotes:
-      'Tab 1 trình bày luồng MapReduce chuẩn (Text Date, IntWritable Temp/10). Tab 2 đối chiếu trực tiếp Fig. 3 với Fig. 4 cho thấy code thực chia nguyên nhiệt độ âm (-0139 thành -13), mâu thuẫn với ví dụ thập phân dương (13.9), lặp khóa-giá trị và chạy trên Ubuntu đơn nút.',
+      'Tab 1 mô tả luồng MapReduce 5 pha kèm cặp <Key, Value> ví dụ và chỉ ra việc thiếu đặc tả cho pha phân cụm. Tab 2 đối chứng Fig. 3 ↔ Fig. 4: chia nguyên -0139 ÷ 10 = -13°C, lặp cặp (01-07-1907, -5), lạm dụng Java BufferedReader phá vỡ InputSplit/dễ OutOfMemoryError và bằng chứng pin laptop 48% chạy đơn nút.',
   },
   {
     id: 9,
@@ -165,7 +165,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 1,
     hasRemotion: true,
     speakerNotes:
-      'Thuật toán đề xuất chạy k-means trước, kiểm tra số cụm/độ phủ rồi dùng Hierarchical xử lý phần còn lại và khử trùng bằng HashMap. Tuy nhiên, bài báo thiếu mã giả, hàm khoảng cách, tham số k, và dùng Java BufferedReader + HashMap cục bộ chứ chưa phải MapReduce phân cụm lặp phân tán.',
+      'Lưu đồ 6 bước kết hợp k-means, Hierarchical và lọc trùng HashMap. Hai cột phản biện bên dưới phân tích: (1) Lỗi kiến trúc Hadoop (Java BufferedReader phá vỡ InputSplit/OutOfMemoryError, thiếu <Key, Value> & Shuffle/Sort); (2) Sai lầm thuật toán (lỗ hổng Hybrid Logic thiếu outlier threshold & Hierarchical O(N³)/O(N²) không song song hóa).',
   },
   {
     id: 10,
@@ -177,7 +177,7 @@ export const SLIDES: SlideMeta[] = [
     theme: 'violet',
     presenterIndex: 2,
     speakerNotes:
-      'Hybrid đạt Precision 0.99, Recall 0.82, F-measure 0.90 — cả 3 giá trị F1 đều khớp chính xác công thức 2PR/(P+R). Tuy nhiên công thức Precision ở Mục 5.1 viết là Clusters computed / Actual clusters: lấy số tháng 5/12, 8/12, 12/12 khớp ngay 0.41, 0.66, 0.99.',
+      'Hybrid đạt Precision 0.99, Recall 0.82, F₁ = 0.90 (khớp 2PR/(P+R)). Tuy nhiên bài báo mắc lỗi dùng chỉ số Có giám sát (thiếu Ground Truth) thay cho chuẩn Không giám sát (Silhouette, DBI, Calinski–Harabasz, SSE), và công thức Precision Mục 5.1 thực chất chỉ đếm tỷ lệ 5/12, 8/12, 12/12 tháng.',
   },
   {
     id: 11,
@@ -190,7 +190,7 @@ export const SLIDES: SlideMeta[] = [
     presenterIndex: 2,
     hasRemotion: true,
     speakerNotes:
-      'Hybrid chậm nhất (11s) vì chạy nối tiếp cả hai thuật toán. Đặc biệt, bóc tách Figs 9–11 cho thấy năm 1907 chỉ có 1.095 bản ghi (~100 KB): k-means lấy 5 tháng dưới 31 ngày (444), Hierarchical lấy 7 tháng 31 ngày + tháng 2 (735), Hybrid là phép hợp trừ tháng 02 trùng (84) = 1.095!',
+      'Hybrid chậm nhất (11s). Phép hợp 12 tháng chứng minh năm 1907 chỉ có 444 + 735 − 84 = 1.095 dòng (~100 KB, nhẹ hơn 1 ảnh điện thoại). Cột 3 chỉ rõ hạn chế tái lập & Scalability: thiếu thông số cluster (GB/TB, số node, phần cứng, vòng lặp) và bỏ qua biểu đồ Execution Time, Speedup, Scale-up.',
   },
   {
     id: 12,
@@ -202,7 +202,7 @@ export const SLIDES: SlideMeta[] = [
     theme: 'crimson',
     presenterIndex: 2,
     speakerNotes:
-      'Bảng 2 chứa 3 lỗi toán học nặng: (1) TP rate = 1.2 là bất khả thi vì TPR thuộc [0, 1]; (2) k-means ghi TP rate = 1.00 nhưng Recall = 0.24 dù TPR và Recall là cùng một đại lượng; (3) Cột Data point ghi 12, 5, 8 thực chất là số tháng chứ không phải số bản ghi.',
+      'Table 2 phía trên chứa 3 lỗi toán học nặng: (1) TP rate = 1.2 vượt trần [0, 1]; (2) TPR ≠ Recall trên cả 3 hàng dù cùng công thức; (3) Data point ghi 12, 5, 8 thực chất là số tháng. Gốc rễ: tập NCDC không có nhãn Ground Truth.',
   },
   {
     id: 13,
@@ -214,19 +214,19 @@ export const SLIDES: SlideMeta[] = [
     theme: 'emerald',
     presenterIndex: 2,
     speakerNotes:
-      'Tác giả khẳng định thuật toán lai cải thiện độ phủ và chất lượng nhưng chậm hơn về thời gian chạy. Để triển khai thực tế, cần nâng cấp theo 4 hướng: chuyển sang Apache Spark MLlib, dùng Bisecting k-means/BIRCH, đo bằng Silhouette/DBI và thử nghiệm nhiều GB trên cụm đa nút.',
+      'Ghi nhận 3 điểm tích cực ở Mục 6 và phân tích nghịch lý mục tiêu tìm Max Temp O(n). Đề xuất 4 nâng cấp ánh xạ 1-1: InputFormat/Spark MLlib + <Key, Value>, Bisecting k-means/BIRCH + outlier threshold, đo bằng Silhouette/DBI/CH/SSE và kiểm thử đa GB/multi-node với Speedup/Scale-up.',
   },
   {
     id: 14,
     slug: 'closing',
     section: 'Tổng kết & Q&A',
     title: 'Tổng kết Chuyên đề & Thảo luận Q&A',
-    subtitle: '3 Thông điệp cốt lõi từ phân tích bài báo Kumar & Singh (2019)',
+    subtitle: '4 Trụ cột phản biện cốt lõi từ phân tích bài báo Kumar & Singh (2019)',
     durationSec: 45,
     theme: 'violet',
     presenterIndex: 2,
     speakerNotes:
-      'Xin cảm ơn Thầy/Cô và các bạn đã lắng nghe phần trình bày của nhóm. Nhóm sẵn sàng trao đổi và giải đáp các câu hỏi thảo luận.',
+      'Tổng kết 4 trụ cột phản biện cốt lõi (Kiến trúc Hadoop, Bản chất thuật toán, Thước đo không giám sát, Tái lập & Scalability) kèm khuyến nghị khắc phục. Thay mặt nhóm gửi lời cảm ơn và mở phiên Q&A.',
   },
 ];
 

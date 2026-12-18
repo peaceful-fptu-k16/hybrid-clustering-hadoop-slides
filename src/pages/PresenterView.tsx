@@ -79,6 +79,7 @@ export const PresenterView: React.FC = () => {
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const speechBodyRef = useRef<HTMLDivElement>(null);
   const transitionRef = useRef<HTMLParagraphElement>(null);
+  const tipRef = useRef<HTMLParagraphElement>(null);
 
   const [isDesktop, setIsDesktop] = useState<boolean>(() =>
     typeof window !== 'undefined' ? window.matchMedia('(min-width: 1024px)').matches : true
@@ -244,12 +245,14 @@ export const PresenterView: React.FC = () => {
     const container = scrollContainerRef.current;
     const bodyEl = speechBodyRef.current;
     const transEl = transitionRef.current;
+    const tipEl = tipRef.current;
 
     if (!container || !bodyEl || container.clientHeight <= 0) return;
 
     if (fontMode !== 'auto') {
       bodyEl.style.fontSize = `${fontMode}px`;
       if (transEl) transEl.style.fontSize = `${Math.max(11, fontMode - 2)}px`;
+      if (tipEl) tipEl.style.fontSize = `${Math.max(11, fontMode - 2.5)}px`;
       if (lastComputedFontRef.current !== fontMode) {
         lastComputedFontRef.current = fontMode;
         setComputedFontPx(fontMode);
@@ -264,6 +267,7 @@ export const PresenterView: React.FC = () => {
     for (let s = maxPx; s >= minPx; s -= 0.5) {
       bodyEl.style.fontSize = `${s}px`;
       if (transEl) transEl.style.fontSize = `${Math.max(10.5, s - 2)}px`;
+      if (tipEl) tipEl.style.fontSize = `${Math.max(10.5, s - 2.5)}px`;
       if (container.scrollHeight <= container.clientHeight + 1) {
         best = s;
         break;
@@ -272,6 +276,7 @@ export const PresenterView: React.FC = () => {
 
     bodyEl.style.fontSize = `${best}px`;
     if (transEl) transEl.style.fontSize = `${Math.max(10.5, best - 2)}px`;
+    if (tipEl) tipEl.style.fontSize = `${Math.max(10.5, best - 2.5)}px`;
     if (lastComputedFontRef.current !== best) {
       lastComputedFontRef.current = best;
       setComputedFontPx(best);
@@ -417,6 +422,7 @@ export const PresenterView: React.FC = () => {
                   Mẹo trình bày
                 </div>
                 <p
+                  ref={tipRef}
                   className="mt-0.5 leading-snug"
                   style={{ fontSize: `${Math.max(11, activeDisplayPx - 2.5)}px` }}
                 >
