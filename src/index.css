@@ -42,12 +42,23 @@ body,
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
-/* Balanced typography utilities */
+/* Balanced typography utilities + global orphan/widow protection on slides */
 .text-balance-vi {
   text-wrap: balance;
 }
 
 .text-pretty-vi {
+  text-wrap: pretty;
+}
+
+.porcelain-canvas h1,
+.porcelain-canvas h2,
+.porcelain-canvas h3 {
+  text-wrap: balance;
+}
+
+.porcelain-canvas p,
+.porcelain-canvas li {
   text-wrap: pretty;
 }
 

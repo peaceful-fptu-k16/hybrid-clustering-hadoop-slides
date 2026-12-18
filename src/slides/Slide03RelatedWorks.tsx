@@ -31,7 +31,7 @@ const TAXONOMY: {
   {
     refs: 'Nhóm [1–7]',
     title: 'Bối cảnh Big Data & Kiến trúc Hadoop',
-    plainRole: 'Tổng quan 5V của Big Data, giới hạn mở rộng dọc của RDBMS và cơ chế lưu phân tán HDFS + MapReduce.',
+    plainRole: 'Tổng quan 5V Big Data, giới hạn mở rộng dọc RDBMS và kiến trúc phân tán HDFS\u00A0–\u00A0MapReduce.',
     detail: 'Làm cơ sở biện minh nhu cầu chuyển dịch sang hạ tầng tính toán phân tán.',
     icon: Database,
     accent: 'cyan',
@@ -40,7 +40,7 @@ const TAXONOMY: {
   {
     refs: 'Nhóm [8–14]',
     title: 'Phân loại các họ Phân cụm Kinh điển',
-    plainRole: 'Khảo sát Partitioning, Hierarchical, Density-based và Grid-based trên dữ liệu y sinh, ảnh số và không gian.',
+    plainRole: 'Khảo sát 4 họ Partitioning, Hierarchical, Density và Grid cho dữ liệu y sinh và ảnh số.',
     detail: 'Chỉ ra chưa có thuật toán đơn lẻ nào tối ưu đồng thời tốc độ và hình dạng cụm.',
     icon: Layers,
     accent: 'slate',
@@ -72,21 +72,21 @@ const MISSING_BASELINES = [
     name: 'BIRCH (Zhang et al., 1996)',
     tag: 'Quét 1 lượt · O(N)',
     whyMatters:
-      'Nén dữ liệu thành cây đặc trưng CF-Tree ngay trong RAM rồi mới phân cụm toàn cục — triệt tiêu hoàn toàn điểm nghẽn tràn bộ nhớ O(N²) của Hierarchical.',
+      'Nén dữ liệu vào cây đặc trưng CF-Tree trong RAM trước khi gom cụm toàn cục — xóa bỏ hoàn toàn điểm nghẽn bộ nhớ O(N²).',
   },
   {
     icon: Zap,
     name: 'Bisecting k-means (Spark MLlib)',
     tag: 'Chuẩn lai phân tán',
     whyMatters:
-      'Thuật toán lai “Phân cấp tách đôi + k-means” chuẩn công nghiệp, hỗ trợ tính toán lặp trực tiếp trên RAM phân tán nhanh gấp hàng chục lần MapReduce đĩa.',
+      'Chuẩn lai “Phân cấp tách đôi + k-means” trong công nghiệp, tính lặp trên RAM phân tán nhanh gấp hàng chục lần MapReduce.',
   },
   {
     icon: Cpu,
     name: 'Canopy + k-means (Apache Mahout)',
     tag: 'Tiền xử lý Hadoop',
     whyMatters:
-      'Dùng hai ngưỡng khoảng cách rẻ tiền (T₁, T₂) khoanh vùng cụm thô (Canopy) ngay trên Hadoop để tự ước lượng số cụm k trước khi chạy k-means chính xác.',
+      'Khoanh vùng cụm thô bằng hai ngưỡng khoảng cách (T₁, T₂) trên Hadoop để tự ước lượng k trước khi chạy k-means chính xác.',
   },
 ];
 

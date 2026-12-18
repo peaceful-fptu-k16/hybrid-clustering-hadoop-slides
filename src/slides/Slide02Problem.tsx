@@ -96,7 +96,7 @@ export const Slide02Problem: React.FC<Props> = ({ slide, totalSlides, isPlaying 
                 <div className="flex flex-col justify-between rounded-xl border border-sky-200 bg-white p-2.5">
                   <div className="font-mono text-[11.5px] font-extrabold text-sky-700">k-means (Tĩnh)</div>
                   <p className="text-slate-700">
-                    Chạy nhanh <code>O(n·k·t)</code> (5s), nhưng bắt <strong>đoán trước k</strong> và nhạy cảm tâm đầu.
+                    Nhanh <code>O(n·k·t)</code> (5s), nhưng phải <strong>đoán trước k</strong> và lệ thuộc tâm đầu.
                   </p>
                 </div>
                 <div className="flex flex-col justify-between rounded-xl border border-emerald-200 bg-white p-2.5">
@@ -130,7 +130,10 @@ export const Slide02Problem: React.FC<Props> = ({ slide, totalSlides, isPlaying 
               </ul>
               <div className="flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-[12px] font-bold text-amber-900">
                 <AlertTriangle className="h-4 w-4 shrink-0 text-amber-600" />
-                <span>Abstract giấu nhẹm việc bản lai chậm nhất (11s &gt; 9s &gt; 5s).</span>
+                <span>
+                  Abstract không nêu rõ bản lai chạy chậm nhất{' '}
+                  <span className="whitespace-nowrap">(11s &gt; 9s &gt; 5s)</span> so với hai phương pháp gốc.
+                </span>
               </div>
             </div>
           </SpotlightCard>

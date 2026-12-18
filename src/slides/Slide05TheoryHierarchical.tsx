@@ -26,7 +26,7 @@ export const Slide05TheoryHierarchical: React.FC<Props> = ({ slide, totalSlides,
               </div>
               <div className="mt-1 font-display text-[15px] font-extrabold text-slate-900">Agglomerative</div>
               <p className="mt-1 text-pretty-vi text-[12.5px] leading-snug text-slate-700">
-                Gộp dần từng cặp điểm gần nhất thành cây lớn; <strong>không cần đoán trước k</strong>.
+                Gộp dần từng cặp gần nhất thành cây; <strong>không cần đoán trước k</strong>.
               </p>
             </SpotlightCard>
 
@@ -37,7 +37,7 @@ export const Slide05TheoryHierarchical: React.FC<Props> = ({ slide, totalSlides,
               </div>
               <div className="mt-1 font-display text-[15px] font-extrabold text-slate-900">Divisive</div>
               <p className="mt-1 text-pretty-vi text-[12.5px] leading-snug text-slate-700">
-                Bắt đầu từ 1 cụm lớn duy nhất chứa toàn bộ dữ liệu rồi tách nhỏ dần theo tầng.
+                Khởi đầu từ 1 cụm bao trùm rồi tách nhỏ dần theo từng tầng.
               </p>
             </SpotlightCard>
           </div>

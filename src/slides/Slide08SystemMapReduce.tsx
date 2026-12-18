@@ -25,12 +25,12 @@ const MR_STEPS: SimStep[] = [
 const DIFF_ITEMS = [
   {
     aspect: '1. Kiểu số & Dấu nhiệt độ',
-    paperSays: 'Khai báo số nguyên (IntWritable) nhưng viết ví dụ thập phân dương: (19070101, 13.9).',
+    paperSays: 'Khai báo số nguyên (IntWritable) nhưng viết ví dụ dương (19070101,\u00A013.9).',
     fig4Shows: 'Ảnh thật Fig. 4 toàn bộ là số nguyên ÂM: -11, -13, -16 (do phép chia nguyên -0139 ÷ 10).',
   },
   {
     aspect: '2. Định dạng Ngày (Key) & Tính duy nhất',
-    paperSays: 'Mô tả khóa dạng YYYYMMDD và khẳng định “mỗi cặp khóa – giá trị là duy nhất (unique)”.',
+    paperSays: 'Mô tả khóa dạng YYYYMMDD và khẳng định mọi cặp khóa – giá trị đều duy nhất.',
     fig4Shows: 'Tệp part-0001 in DD-MM-YYYY (01-01-1907); riêng cặp (01-07-1907, -5) lặp y hệt 2 lần!',
   },
   {

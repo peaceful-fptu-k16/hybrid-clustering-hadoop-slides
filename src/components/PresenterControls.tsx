@@ -294,11 +294,11 @@ export const PresenterControls: React.FC<PresenterControlsProps> = ({
                     <div className="font-mono text-[10.5px] font-semibold uppercase tracking-wide text-slate-500">
                       {s.section}
                     </div>
-                    <div className="mt-1 font-display text-sm font-bold leading-snug text-slate-900 group-hover:text-sky-700">
+                    <div className="mt-1 font-display text-balance-vi text-sm font-bold leading-snug text-slate-900 group-hover:text-sky-700">
                       {s.title}
                     </div>
                   </div>
-                  <p className="mt-2 line-clamp-2 text-[11px] text-slate-600">{s.subtitle}</p>
+                  <p className="mt-2 line-clamp-2 text-pretty-vi text-[11px] text-slate-600">{s.subtitle}</p>
                 </button>
               );
             })}

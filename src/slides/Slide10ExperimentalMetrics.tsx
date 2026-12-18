@@ -209,7 +209,7 @@ export const Slide10ExperimentalMetrics: React.FC<Props> = ({ slide, totalSlides
             </div>
 
             <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-[12.8px] leading-snug text-rose-950">
-              <strong>Kết luận phản biện:</strong> Điểm <code>0.99</code> chỉ phản ánh độ phủ <strong>12/12 tháng</strong>, hoàn toàn không đo chất lượng gom cụm nhiệt độ theo chuẩn không giám sát.
+              <strong>Kết luận phản biện:</strong> Điểm <code>0.99</code> chỉ đếm độ phủ <strong>12/12 tháng</strong>, hoàn toàn không đo chất lượng gom cụm nhiệt độ không giám sát.
             </div>
           </div>
         </SpotlightCard>

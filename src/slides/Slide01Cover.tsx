@@ -14,15 +14,15 @@ interface SlideProps {
 const REPORT_PILLARS = [
   {
     lead: 'Đề xuất của bài báo:',
-    body: 'Kết hợp tốc độ tuyến tính của k-means với phân cụm phân cấp Hierarchical trên Hadoop MapReduce nhằm gom nhóm dữ liệu khí tượng bề mặt NCDC 1907 và rút nhiệt độ cực đại.',
+    body: 'Kết hợp k-means với Hierarchical trên Hadoop MapReduce để gom cụm dữ liệu thời tiết NCDC 1907 và rút nhiệt độ cực đại.',
   },
   {
     lead: 'Giải phẫu dữ liệu & mã nguồn:',
-    body: 'Kiểm toán độc lập 30 thuộc tính Table 1, đối chứng ảnh chụp thật Fig. 4 và chứng minh phép hợp HashMap gộp 444 + 735 − 84 = 1.095 bản ghi (~100 KB) của đủ 12 tháng.',
+    body: 'Kiểm toán 30 thuộc tính Table 1, đối chứng Fig. 4 và chứng minh phép hợp HashMap gộp 444 + 735 − 84 = 1.095 dòng (~100\u00A0KB).',
   },
   {
     lead: 'Phản biện 4 nhóm lỗ hổng cốt lõi:',
-    body: 'Chỉ rõ sai sót về kiến trúc Hadoop (Java BufferedReader phá vỡ InputSplit, thiếu Key-Value), độ phức tạp O(N³) & Hybrid Logic, sai thước đo học không giám sát và thiếu kiểm thử Scalability.',
+    body: 'Chỉ rõ lỗi kiến trúc Hadoop (Java BufferedReader phá vỡ InputSplit, thiếu <Key, Value>), bẫy độ phức tạp O(N³) và Hybrid Logic, dùng sai thước đo không giám sát cùng việc thiếu kiểm thử Scalability.',
   },
 ];
 

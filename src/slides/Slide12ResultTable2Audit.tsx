@@ -18,8 +18,8 @@ const AUDIT_ERRORS = [
     title: 'Lỗi 1 · TP rate = 1.2 (Vượt trần 100%!)',
     visual: 'Miền hợp lệ: [0.00 ────── 1.00]   ❌ 1.20',
     detail:
-      'Theo định nghĩa xác suất, TP rate = TP / (TP + FN) luôn bị chặn cứng trong đoạn [0, 1]. Giá trị 1.2 ở dòng Hybrid là bất khả thi — khả năng cao do chia nhầm 12 tháng cho mẫu số 10.',
-    impact: 'Hệ quả: Phá vỡ tính hợp lệ toán học cơ bản của toàn bảng kết quả.',
+      'Theo định nghĩa xác suất, TP rate = TP / (TP + FN) luôn nằm trong [0, 1]. Giá trị 1.2 ở dòng Hybrid là bất khả thi — khả năng do chia nhầm 12 tháng cho 10.',
+    impact: 'Hệ quả: Phá vỡ tính hợp lệ toán học của toàn bảng.',
   },
   {
     id: 2,
@@ -27,8 +27,8 @@ const AUDIT_ERRORS = [
     title: 'Lỗi 2 · Hai cột cùng công thức lại lệch số',
     visual: 'TP rate (1.00)   ≠   Recall (0.24)   ❌',
     detail:
-      'Trong Học máy, True Positive Rate (TPR) và Recall là hai tên gọi của CÙNG một phép chia. Thế nhưng cả 3 dòng đều mâu thuẫn nặng (1.00 vs 0.24; 0.901 vs 0.49; 1.2 vs 0.82).',
-    impact: 'Hệ quả: Chứng tỏ hai cột được tính từ hai nguồn hoặc hai phép tính rời rạc.',
+      'True Positive Rate (TPR) và Recall là hai tên của CÙNG một phép chia, nhưng cả 3 dòng đều lệch nặng (1.00 vs 0.24; 0.901 vs 0.49; 1.2\u00A0vs\u00A00.82).',
+    impact: 'Hệ quả: Hai cột bị tính lệch từ hai nguồn rời rạc.',
   },
   {
     id: 3,
@@ -36,8 +36,8 @@ const AUDIT_ERRORS = [
     title: 'Lỗi 3 · Nhầm “Số Tháng” thành “Data point”',
     visual: 'Ghi 12, 5, 8 (Tháng)  ≠  1.095, 444, 735 (Dòng)',
     detail:
-      'Cột cuối ghi nhãn Data point (số điểm dữ liệu), nhưng các giá trị 12, 5, 8 thực chất là số cụm tháng từ Hình 9–11 — vô tình che khuất quy mô thật chỉ 1.095 bản ghi (~100 KB).',
-    impact: 'Hệ quả: Gây hiểu nhầm nghiêm trọng về quy mô thực nghiệm Big Data.',
+      'Cột cuối ghi Data point nhưng các số 12, 5, 8 thực chất là số cụm tháng từ Hình 9–11 — che khuất quy mô thật chỉ 1.095 bản ghi (~100\u00A0KB).',
+    impact: 'Hệ quả: Gây hiểu nhầm nghiêm trọng về quy mô dữ liệu.',
   },
 ];
 
@@ -191,7 +191,7 @@ export const Slide12ResultTable2Audit: React.FC<Props> = ({
         <div className="surface-amber flex items-center gap-3 px-4 py-2.5 text-[13px] text-amber-950">
           <ShieldAlert className="h-5 w-5 shrink-0 text-amber-600" />
           <p className="text-pretty-vi">
-            <strong>Gốc rễ phương pháp luận:</strong> Tập thời tiết NCDC không có nhãn phân lớp (<strong>Ground Truth</strong>), nên toàn bộ các cột <code>TP rate</code>, <code>FP rate</code>, <code>Precision</code>, <code>Recall</code> đều thiếu cơ sở toán học để lập ma trận nhầm lẫn chuẩn.
+            <strong>Gốc rễ phương pháp luận:</strong> Tập thời tiết NCDC không có nhãn phân lớp (<strong>Ground Truth</strong>), nên các cột <code>TP rate</code>, <code>FP rate</code>, <code>Precision</code>, <code>Recall</code> đều thiếu cơ sở tính ma trận nhầm lẫn.
           </p>
         </div>
       </div>
