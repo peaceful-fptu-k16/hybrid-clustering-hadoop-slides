@@ -90,18 +90,18 @@ export const NCDCByteScanner25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 1180 320" width="100%" height="100%">
-        <text x="22" y="28" fill="#0F172A" fontSize="14.5" fontWeight="800">
+      <svg viewBox="0 0 1180 236" width="100%" height="100%">
+        <text x="16" y="21" fill="#0F172A" fontSize="14.5" fontWeight="800">
           Mô hình Bóc Tách 2.5D: Từ 1 Dòng Văn Bản Thô NCDC → Cặp (Ngày, Nhiệt Độ)
         </text>
-        <rect x="836" y="9" width="322" height="28" rx="14" fill="#FFF7ED" stroke="#FDBA74" />
-        <text x="997" y="27" textAnchor="middle" fill="#C2410C" fontSize="11.5" fontWeight="800">
+        <rect x="840" y="4" width="324" height="24" rx="12" fill="#FFF7ED" stroke="#FDBA74" />
+        <text x="1002" y="20" textAnchor="middle" fill="#C2410C" fontSize="11.5" fontWeight="800">
           ★ Chỉ trích đúng 3 vùng đánh dấu sao cho Mapper
         </text>
 
         {/* 2.5D Extruded ASCII Tape Ribbon */}
-        <rect x="22" y="54" width="1136" height="78" rx="16" fill="#94A3B8" />
-        <rect x="22" y="48" width="1136" height="78" rx="16" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.8" />
+        <rect x="16" y="38" width="1148" height="64" rx="13" fill="#CBD5E1" />
+        <rect x="16" y="34" width="1148" height="64" rx="13" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.6" />
 
         {TOKENS.map((t, idx) => {
           const active = t.highlight && frame >= t.startF;
@@ -111,9 +111,9 @@ export const NCDCByteScanner25D: React.FC = () => {
                 <>
                   <rect
                     x={t.x}
-                    y="57"
+                    y="40"
                     width={t.w}
-                    height="58"
+                    height="52"
                     rx="8"
                     fill={t.col}
                     fillOpacity={active ? 0.16 : 0.05}
@@ -123,7 +123,7 @@ export const NCDCByteScanner25D: React.FC = () => {
                   />
                   <text
                     x={t.x + t.w / 2}
-                    y="71"
+                    y="53"
                     textAnchor="middle"
                     fill={t.col}
                     fontSize="9"
@@ -136,7 +136,7 @@ export const NCDCByteScanner25D: React.FC = () => {
               )}
               <text
                 x={t.x + t.w / 2}
-                y="98"
+                y="79"
                 textAnchor="middle"
                 fill={t.highlight ? '#0F172A' : '#64748B'}
                 fontSize="14"
@@ -152,57 +152,55 @@ export const NCDCByteScanner25D: React.FC = () => {
         {/* Single-shot Scanner Head */}
         {!scanDone && (
           <g>
-            <line x1={scanX} y1="42" x2={scanX} y2="134" stroke="#0284C7" strokeWidth="3.5" />
-            <circle cx={scanX} cy="48" r="5" fill="#0284C7" />
+            <line x1={scanX} y1="30" x2={scanX} y2="104" stroke="#0284C7" strokeWidth="3.5" />
+            <circle cx={scanX} cy="34" r="5" fill="#0284C7" />
           </g>
         )}
 
-        {/* Projection Beams + 5 Extruded 2.5D Decoded Blocks */}
+        {/* Projection Beams + 5 Extruded Decoded Blocks */}
         {FIELDS.map((f) => {
           const unlocked = frame >= f.startF;
           const fade = unlocked ? interpolate(frame, [f.startF, f.startF + 14], [0.5, 1], { extrapolateRight: 'clamp' }) : 0.35;
           return (
             <g key={f.label} opacity={fade}>
-              {/* 2.5D Projection Beam */}
               <path
-                d={`M ${f.beamX} 128 C ${f.beamX} 145, ${f.x + f.w / 2} 145, ${f.x + f.w / 2} 164`}
+                d={`M ${f.beamX} 102 C ${f.beamX} 114, ${f.x + f.w / 2} 114, ${f.x + f.w / 2} 126`}
                 fill="none"
                 stroke={f.col}
                 strokeWidth={f.used ? 2.4 : 1.5}
                 strokeDasharray={f.used ? undefined : '4 4'}
               />
 
-              <g transform={`translate(${f.x}, 164)`}>
-                {/* 3D Extruded Bottom Lip */}
-                <rect x="0" y="6" width={f.w} height="134" rx="16" fill={unlocked ? f.col : '#CBD5E1'} />
+              <g transform={`translate(${f.x}, 126)`}>
+                <rect x="0" y="4" width={f.w} height="100" rx="13" fill={unlocked ? f.col : '#CBD5E1'} />
                 <rect
                   x="0"
                   y="0"
                   width={f.w}
-                  height="134"
-                  rx="16"
+                  height="100"
+                  rx="13"
                   fill={unlocked ? f.bg : '#FFFFFF'}
                   stroke={unlocked ? f.col : '#CBD5E1'}
                   strokeWidth={f.used ? 2 : 1.4}
                 />
-                <text x="14" y="25" fill="#475569" fontSize="10.5" fontWeight="800">
+                <text x="14" y="21" fill="#475569" fontSize="10.5" fontWeight="800">
                   {f.label}
                 </text>
-                <text x="14" y="62" fill="#0F172A" fontSize="15.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+                <text x="14" y="49" fill="#0F172A" fontSize="15.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
                   {f.val}
                 </text>
                 <rect
                   x="12"
-                  y="86"
+                  y="62"
                   width={f.w - 24}
-                  height="32"
+                  height="28"
                   rx="8"
                   fill={f.used ? '#FFFFFF' : 'rgba(255,255,255,0.65)'}
                   stroke={f.used ? f.col : '#E2E8F0'}
                 />
                 <text
                   x={f.w / 2}
-                  y="106"
+                  y="80"
                   textAnchor="middle"
                   fill={f.used ? f.col : '#64748B'}
                   fontSize="10.5"

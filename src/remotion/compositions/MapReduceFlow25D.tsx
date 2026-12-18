@@ -69,17 +69,17 @@ export const MapReduceFlow25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 1180 350" width="100%" height="100%">
-        <text x="22" y="30" fill="#0F172A" fontSize="14.5" fontWeight="800">
-           Dây chuyền 2.5D Hadoop MapReduce: Biến Dữ liệu Thô Thành Cụm &amp; Nhiệt Độ Cao Nhất
+      <svg viewBox="0 0 1180 282" width="100%" height="100%">
+        <text x="18" y="24" fill="#0F172A" fontSize="14.5" fontWeight="800">
+          Dây chuyền 2.5D Hadoop MapReduce: Biến Dữ liệu Thô Thành Cụm &amp; Nhiệt Độ Cao Nhất
         </text>
-        <rect x="854" y="11" width="306" height="28" rx="14" fill="#EEF2FF" stroke="#C7D2FE" />
-        <text x="1007" y="29" textAnchor="middle" fill="#3730A3" fontSize="11.5" fontWeight="800">
+        <rect x="854" y="6" width="308" height="26" rx="13" fill="#EEF2FF" stroke="#C7D2FE" />
+        <text x="1008" y="23" textAnchor="middle" fill="#3730A3" fontSize="11.5" fontWeight="800">
           Khóa (Key) = Ngày · Giá trị (Value) = Nhiệt độ
         </text>
 
-        {/* 2.5D Extruded Conveyor Belt Rail Behind Stages */}
-        <rect x="60" y="176" width="1040" height="20" rx="10" fill="#E2E8F0" stroke="#CBD5E1" />
+        {/* Conveyor Belt Rail */}
+        <rect x="60" y="142" width="1040" height="16" rx="8" fill="#E2E8F0" stroke="#CBD5E1" />
 
         {/* Progressive Colored Flow Pipes */}
         {[0, 1, 2, 3].map((i) => {
@@ -94,61 +94,57 @@ export const MapReduceFlow25D: React.FC = () => {
               {segProgress > 0 && (
                 <line
                   x1={xStart}
-                  y1="186"
+                  y1="150"
                   x2={xStart + (xEnd - xStart) * segProgress}
-                  y2="186"
+                  y2="150"
                   stroke={STAGES[i + 1].col}
                   strokeWidth="5"
                   strokeLinecap="round"
                 />
               )}
               <polygon
-                points={`${xEnd - 9},179 ${xEnd - 1},186 ${xEnd - 9},193`}
+                points={`${xEnd - 9},143 ${xEnd - 1},150 ${xEnd - 9},157`}
                 fill={segProgress >= 1 ? STAGES[i + 1].col : '#94A3B8'}
               />
             </g>
           );
         })}
 
-        {/* 5 Extruded 2.5D Stage Blocks */}
+        {/* 5 Compact Crisp Stage Modules */}
         {STAGES.map((st) => {
           const active = frame >= st.startF;
           return (
-            <g key={st.title} transform={`translate(${st.x}, 54)`} opacity={active ? 1 : 0.38}>
-              {/* 3D Floor Shadow & Extruded Bottom Lip */}
-              <rect x="0" y="12" width={st.w} height="248" rx="20" fill="rgba(15,23,42,0.08)" />
-              <rect x="0" y="6" width={st.w} height="248" rx="20" fill={active ? st.col : '#CBD5E1'} />
+            <g key={st.title} transform={`translate(${st.x}, 42)`} opacity={active ? 1 : 0.38}>
+              <rect x="0" y="4" width={st.w} height="206" rx="16" fill={active ? st.col : '#CBD5E1'} />
               <rect
                 x="0"
                 y="0"
                 width={st.w}
-                height="248"
-                rx="20"
+                height="206"
+                rx="16"
                 fill={active ? st.bg : '#FFFFFF'}
                 stroke={st.col}
                 strokeWidth={active ? 2 : 1.3}
               />
 
-              {/* 3D Step Pill */}
-              <rect x="14" y="14" width="66" height="24" rx="8" fill={st.col} />
-              <text x="47" y="30" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+              <rect x="14" y="12" width="64" height="22" rx="7" fill={st.col} />
+              <text x="46" y="27" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
                 {st.step}
               </text>
 
-              <text x="14" y="62" fill="#0F172A" fontSize="15" fontWeight="800">
+              <text x="14" y="54" fill="#0F172A" fontSize="15" fontWeight="800">
                 {st.title}
               </text>
-              <text x="14" y="81" fill={st.col} fontSize="11" fontWeight="700">
+              <text x="14" y="72" fill={st.col} fontSize="11" fontWeight="700">
                 {st.role}
               </text>
 
-              {/* Recessed Data Window */}
-              <rect x="12" y="96" width={st.w - 24} height="136" rx="12" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
+              <rect x="12" y="84" width={st.w - 24} height="108" rx="11" fill="#FFFFFF" stroke="#CBD5E1" strokeWidth="1.2" />
               {st.lines.map((ln, lIdx) => (
                 <g key={lIdx}>
                   <text
-                    x="22"
-                    y={128 + lIdx * 36}
+                    x="20"
+                    y={109 + lIdx * 30}
                     fill={lIdx === 0 ? '#0F172A' : '#334155'}
                     fontSize="11.5"
                     fontFamily='"JetBrains Mono", monospace'
@@ -156,14 +152,14 @@ export const MapReduceFlow25D: React.FC = () => {
                   >
                     {ln}
                   </text>
-                  {lIdx < 2 && <line x1="20" y1={140 + lIdx * 36} x2={st.w - 20} y2={140 + lIdx * 36} stroke="#F1F5F9" />}
+                  {lIdx < 2 && <line x1="18" y1={119 + lIdx * 30} x2={st.w - 18} y2={119 + lIdx * 30} stroke="#F1F5F9" />}
                 </g>
               ))}
             </g>
           );
         })}
 
-        <text x="590" y="336" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+        <text x="590" y="272" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
           Điểm mấu chốt: Code thật chia nguyên cho 10 (-0139 → -13°C), trái ngược ví dụ thập phân dương 13.9 trong bài viết
         </text>
       </svg>

@@ -24,51 +24,39 @@ const READOUTS: {
   icon: typeof MapPin;
   label: string;
   value: string;
-  bullets: string[];
+  desc: string;
   accent: SpotlightAccent;
   iconCls: string;
 }[] = [
   {
     icon: MapPin,
-    label: 'Nguồn & Định dạng ASCII',
-    value: 'Trạm 029170 · Kuopio',
-    bullets: [
-      'Thuộc mạng lưới ~20.000 trạm NCDC thu thập theo giờ từ năm 1901.',
-      'Dạng chuỗi cố định vị trí (fixed-width), không dùng dấu phẩy CSV hay JSON.',
-    ],
+    label: 'Nguồn & Định dạng ASCII cố định',
+    value: 'Trạm 029170 · Kuopio (Phần Lan)',
+    desc: 'Thuộc hệ thống ~20.000 trạm khí tượng NCDC từ năm 1901; mỗi bản ghi viết liền fixed-width không dùng dấu phẩy CSV hay JSON.',
     accent: 'cyan',
     iconCls: 'text-sky-700 bg-sky-100',
   },
   {
     icon: Calendar,
-    label: 'Trường dùng #1 (Khóa)',
-    value: 'Ngày 01/01/1907',
-    bullets: [
-      'Chiếm 8 ký tự từ vị trí 16 đến 23 theo chuẩn YYYYMMDD (19070101).',
-      'Được Mapper cắt bằng substring(15, 23) để gom nhóm dữ liệu theo ngày/tháng.',
-    ],
+    label: 'Trường dùng #1 · Khóa (Key)',
+    value: 'Ngày 01/01/1907 (Vị trí 16–23)',
+    desc: 'Gồm đúng 8 ký tự chuẩn YYYYMMDD (19070101), được Mapper cắt bằng substring(15, 23) để gom nhóm dữ liệu theo ngày và tháng.',
     accent: 'violet',
     iconCls: 'text-violet-700 bg-violet-100',
   },
   {
     icon: ThermometerSnowflake,
-    label: 'Trường dùng #2 (Giá trị)',
-    value: '-0139 → -13.9°C',
-    bullets: [
-      'Nằm tại vị trí 88–92 (1 ký tự dấu +/- kèm 4 chữ số nguyên đã nhân 10).',
-      'Mã +9999 đánh dấu bị khuyết cảm biến và bắt buộc phải loại bỏ khi lọc.',
-    ],
+    label: 'Trường dùng #2 · Giá trị (Value)',
+    value: 'Nhiệt độ -0139 → -13.9°C (Vị trí 88–92)',
+    desc: 'NCDC mã hóa 1 dấu (+/-) kèm 4 chữ số nhân 10 để lưu số nguyên có dấu; giá trị +9999 báo hiệu lỗi khuyết cảm biến cần loại bỏ.',
     accent: 'ember',
     iconCls: 'text-orange-700 bg-orange-100',
   },
   {
     icon: ShieldCheck,
-    label: 'Trường dùng #3 (Bộ lọc)',
-    value: 'Quality Code = 1',
-    bullets: [
-      'Nằm ngay ký tự thứ 93 liền sau nhiệt độ để kiểm định độ tin cậy phép đo.',
-      'Mapper chỉ giữ các bản ghi đạt mã chuẩn hợp lệ thuộc tập {0, 1, 4, 5, 9}.',
-    ],
+    label: 'Trường dùng #3 · Bộ lọc Chất lượng',
+    value: 'Quality Code = 1 (Vị trí 93)',
+    desc: 'Nằm ngay liền sau trường nhiệt độ; Mapper chỉ giữ lại bản ghi đạt chuẩn có mã chất lượng thuộc tập hợp lệ {0, 1, 4, 5, 9}.',
     accent: 'emerald',
     iconCls: 'text-emerald-700 bg-emerald-100',
   },
@@ -77,55 +65,53 @@ const READOUTS: {
 export const Slide06DataNCDC: React.FC<Props> = ({ slide, totalSlides, isPlaying }) => {
   return (
     <SlideChrome slide={slide} totalSlides={totalSlides}>
-      <div className="flex h-full flex-col justify-between gap-2.5">
-        {/* Top 2.5D Exploded Byte Ribbon */}
+      <div className="flex h-full flex-col justify-between gap-2">
+        {/* Top Full-Bleed Scanner: 1180x236 (ratio 5.0) fills ~99% width at h-[238px] — ZERO pillarbox! */}
         <InteractiveSimulationStage
           component={NCDCByteScanner25D}
           durationInFrames={270}
           compositionWidth={1180}
-          compositionHeight={320}
+          compositionHeight={236}
           isPlaying={isPlaying}
           steps={BYTE_STEPS}
-          playerHeightClass="h-[234px]"
+          playerHeightClass="h-[238px]"
         />
 
-        {/* Structured 3-Part Record Layout Strip */}
+        {/* Compact 3-Segment Record Map */}
         <div className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white p-1.5 shadow-sm">
-          <div className="flex w-[44%] items-center justify-between rounded-lg border border-sky-200 bg-sky-50 px-3 py-1.5">
-            <span className="text-[11.5px] font-extrabold text-sky-900">1. Control Section (Trạm, Ngày, Tọa độ)</span>
-            <span className="font-mono text-[10.5px] font-extrabold text-sky-700">Byte 1–60 (60B)</span>
+          <div className="flex w-[44%] items-center justify-between rounded-lg border border-sky-200 bg-sky-50 px-3 py-1">
+            <span className="text-[12px] font-extrabold text-sky-900">1. Control Section (Trạm, Ngày, Tọa độ)</span>
+            <span className="font-mono text-[11px] font-extrabold text-sky-700">Byte 1–60 (60B)</span>
           </div>
-          <div className="flex w-[36%] items-center justify-between rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5">
-            <span className="text-[11.5px] font-extrabold text-orange-900">2. Mandatory Section (Gió, Mây, Nhiệt độ)</span>
-            <span className="font-mono text-[10.5px] font-extrabold text-orange-700">Byte 61–105 (45B)</span>
+          <div className="flex w-[36%] items-center justify-between rounded-lg border border-orange-200 bg-orange-50 px-3 py-1">
+            <span className="text-[12px] font-extrabold text-orange-900">2. Mandatory Section (Gió, Mây, Nhiệt độ)</span>
+            <span className="font-mono text-[11px] font-extrabold text-orange-700">Byte 61–105 (45B)</span>
           </div>
-          <div className="flex flex-1 items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5">
-            <span className="text-[11.5px] font-extrabold text-slate-700">3. Additional Data</span>
-            <span className="font-mono text-[10.5px] font-bold text-slate-500">Byte 106+</span>
+          <div className="flex flex-1 items-center justify-between rounded-lg border border-slate-200 bg-slate-50 px-3 py-1">
+            <span className="text-[12px] font-extrabold text-slate-700">3. Additional Data</span>
+            <span className="font-mono text-[11px] font-bold text-slate-500">Byte 106+</span>
           </div>
         </div>
 
-        {/* Bottom 4 Dense Presenter-Ready Tiles (Zero Empty Margins) */}
-        <div className="grid flex-1 grid-cols-4 gap-3.5">
+        {/* Bottom 2x2 Wide Editorial Spec Grid (Replaces 4 cramped narrow columns!) */}
+        <div className="grid flex-1 grid-cols-2 grid-rows-2 gap-2.5">
           {READOUTS.map((r, idx) => {
             const Icon = r.icon;
             return (
-              <SpotlightCard key={r.label} accent={r.accent} className="p-3.5" delay={idx * 0.05}>
-                <div className="flex h-full flex-col justify-between gap-1.5">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-extrabold uppercase tracking-wide text-slate-600">
-                      {r.label}
-                    </span>
-                    <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${r.iconCls}`}>
-                      <Icon className="h-3.5 w-3.5" />
-                    </div>
+              <SpotlightCard key={r.label} accent={r.accent} className="px-3.5 py-2.5" delay={idx * 0.05}>
+                <div className="flex h-full items-start gap-3">
+                  <div className={`mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${r.iconCls}`}>
+                    <Icon className="h-4.5 w-4.5" />
                   </div>
-                  <div className="font-display text-[14.5px] font-extrabold text-slate-900">{r.value}</div>
-                  <ul className="space-y-1 text-pretty-vi text-[11.2px] leading-snug text-slate-600">
-                    {r.bullets.map((b) => (
-                      <li key={b}>• {b}</li>
-                    ))}
-                  </ul>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono text-[10.5px] font-extrabold uppercase tracking-wide text-slate-500">
+                        {r.label}
+                      </span>
+                    </div>
+                    <div className="mt-0.5 font-display text-[14.5px] font-extrabold text-slate-900">{r.value}</div>
+                    <p className="mt-1 text-pretty-vi text-[12px] leading-snug text-slate-700">{r.desc}</p>
+                  </div>
                 </div>
               </SpotlightCard>
             );

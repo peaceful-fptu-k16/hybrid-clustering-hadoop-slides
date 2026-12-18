@@ -180,24 +180,24 @@ export const CoverHadoopHero25D: React.FC = () => {
 
   const coreFloat = Math.sin(pulse) * 2.5;
 
-  // Optical fiber paths from 3 DataNodes to Hybrid Core
+  // Optical fiber paths from 3 DataNodes cleanly into Hybrid Core (starting cleanly below floating pills)
   const pLeft: [[number, number], [number, number], [number, number], [number, number]] = [
-    [164, 294],
-    [164, 348],
-    [255, 342],
-    [282, 368],
+    [164, 324],
+    [164, 362],
+    [252, 358],
+    [278, 374],
   ];
   const pMid: [[number, number], [number, number], [number, number], [number, number]] = [
-    [320, 260],
-    [320, 305],
-    [320, 325],
-    [320, 346],
+    [320, 278],
+    [320, 312],
+    [320, 326],
+    [320, 344],
   ];
   const pRight: [[number, number], [number, number], [number, number], [number, number]] = [
-    [476, 294],
-    [476, 348],
-    [385, 342],
-    [358, 368],
+    [476, 324],
+    [476, 362],
+    [388, 358],
+    [362, 374],
   ];
 
   const dotL = cubicPt(...pLeft, packet1);

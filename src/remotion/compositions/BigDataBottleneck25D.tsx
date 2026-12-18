@@ -111,16 +111,16 @@ export const BigDataBottleneck25D: React.FC = () => {
   const easedFlow = 1 - Math.pow(1 - hdfsProgress, 2.2);
 
   const tiers = [
-    { label: 'GB', sub: 'Ổn định', x: 48, h: 42, top: '#7DD3FC', front: '#0284C7', side: '#0369A1' },
-    { label: 'TB', sub: 'Chậm dần', x: 118, h: 84, top: '#A5B4FC', front: '#4F46E5', side: '#3730A3' },
-    { label: 'PB', sub: 'Nghẽn đĩa', x: 188, h: 132, top: '#FCD34D', front: '#D97706', side: '#B45309' },
-    { label: 'ZB', sub: 'Tê liệt', x: 258, h: 182, top: '#FDA4AF', front: '#E11D48', side: '#9F1239' },
+    { label: 'GB', sub: 'Ổn định', x: 48, h: 38, top: '#7DD3FC', front: '#0284C7', side: '#0369A1' },
+    { label: 'TB', sub: 'Chậm dần', x: 118, h: 76, top: '#A5B4FC', front: '#4F46E5', side: '#3730A3' },
+    { label: 'PB', sub: 'Nghẽn đĩa', x: 188, h: 120, top: '#FCD34D', front: '#D97706', side: '#B45309' },
+    { label: 'ZB', sub: 'Tê liệt', x: 258, h: 164, top: '#FDA4AF', front: '#E11D48', side: '#9F1239' },
   ];
 
   const hdfsNodes = [
-    { y: 74, title: 'Máy nút #1 (HDFS)', sub: 'Đọc phân mảnh 1', col: '#0284C7' },
-    { y: 148, title: 'Máy nút #2 (HDFS)', sub: 'Đọc phân mảnh 2', col: '#059669' },
-    { y: 222, title: 'Máy nút #3 (HDFS)', sub: 'Đọc phân mảnh 3', col: '#0284C7' },
+    { y: 60, title: 'Máy nút #1 (HDFS)', sub: 'Đọc phân mảnh 1', col: '#0284C7' },
+    { y: 132, title: 'Máy nút #2 (HDFS)', sub: 'Đọc phân mảnh 2', col: '#059669' },
+    { y: 204, title: 'Máy nút #3 (HDFS)', sub: 'Đọc phân mảnh 3', col: '#0284C7' },
   ];
 
   return (
@@ -130,10 +130,10 @@ export const BigDataBottleneck25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 1180 335" width="100%" height="100%">
+      <svg viewBox="0 0 1180 296" width="100%" height="100%">
         {/* Left Panel: RDBMS Bottleneck */}
-        <rect x="18" y="14" width="516" height="304" rx="18" fill="#FFF8F9" stroke="#FDA4AF" strokeWidth="1.6" />
-        <text x="42" y="42" fill="#BE123C" fontSize="13" fontWeight="800">
+        <rect x="14" y="8" width="520" height="280" rx="16" fill="#FFF8F9" stroke="#FDA4AF" strokeWidth="1.6" />
+        <text x="36" y="34" fill="#BE123C" fontSize="13.5" fontWeight="800">
           1. MÔ HÌNH CŨ: 1 MÁY CHỦ RDBMS ĐƠN LẺ BỊ NGHẼN CỔ CHAI
         </text>
 
@@ -146,7 +146,7 @@ export const BigDataBottleneck25D: React.FC = () => {
             <IsoBar3D
               key={t.label}
               x={t.x}
-              baseY={254}
+              baseY={232}
               w={40}
               h={Math.max(16, t.h * factor)}
               topCol={t.top}
@@ -159,32 +159,32 @@ export const BigDataBottleneck25D: React.FC = () => {
         })}
 
         {/* Funnel Arrow into Single Overloaded Cylinder */}
-        <path d="M 314 156 L 352 156" stroke="#E11D48" strokeWidth="3.5" strokeLinecap="round" opacity={rdbmsReveal} />
-        <polygon points="350,149 362,156 350,163" fill="#E11D48" opacity={rdbmsReveal} />
+        <path d="M 314 142 L 352 142" stroke="#E11D48" strokeWidth="3.5" strokeLinecap="round" opacity={rdbmsReveal} />
+        <polygon points="350,135 362,142 350,149" fill="#E11D48" opacity={rdbmsReveal} />
 
         <g opacity={rdbmsReveal}>
           <CylinderServer3D
             cx={436}
-            cy={110}
+            cy={94}
             rx={64}
-            h={118}
+            h={112}
             topCol="#FB7185"
             bodyCol="#E11D48"
             strokeCol="#9F1239"
             title="1 MÁY RDBMS"
             status="Quá tải 99% I/O"
           />
-          <rect x="364" y="252" width="144" height="38" rx="10" fill="#FFE4E6" stroke="#FDA4AF" />
-          <text x="436" y="268" textAnchor="middle" fill="#9F1239" fontSize="10.5" fontWeight="800">
+          <rect x="364" y="230" width="144" height="38" rx="10" fill="#FFE4E6" stroke="#FDA4AF" />
+          <text x="436" y="246" textAnchor="middle" fill="#9F1239" fontSize="10.5" fontWeight="800">
             1 đầu đọc/ghi duy nhất
           </text>
-          <text x="436" y="283" textAnchor="middle" fill="#BE123C" fontSize="10" fontWeight="600">
+          <text x="436" y="261" textAnchor="middle" fill="#BE123C" fontSize="10" fontWeight="600">
             Không kịp khung thời gian
           </text>
         </g>
 
         {/* Center Bridge Badge */}
-        <g transform="translate(546, 134)" opacity={rdbmsReveal}>
+        <g transform="translate(546, 118)" opacity={rdbmsReveal}>
           <rect x="0" y="4" width="90" height="62" rx="14" fill="rgba(194, 65, 12, 0.2)" />
           <rect x="0" y="0" width="90" height="62" rx="14" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
           <text x="45" y="25" textAnchor="middle" fill="#9A3412" fontSize="10.5" fontWeight="800">
@@ -196,8 +196,8 @@ export const BigDataBottleneck25D: React.FC = () => {
         </g>
 
         {/* Right Panel: Hadoop Distributed + Hybrid */}
-        <rect x="648" y="14" width="514" height="304" rx="18" fill="#F4FAFF" stroke="#7DD3FC" strokeWidth="1.6" />
-        <text x="672" y="42" fill="#0369A1" fontSize="13" fontWeight="800">
+        <rect x="648" y="8" width="518" height="280" rx="16" fill="#F4FAFF" stroke="#7DD3FC" strokeWidth="1.6" />
+        <text x="670" y="34" fill="#0369A1" fontSize="13.5" fontWeight="800">
           2. HƯỚNG ĐỀ XUẤT: CHIA TẢI SONG SONG HDFS + PHÂN CỤM LAI
         </text>
 
@@ -206,14 +206,13 @@ export const BigDataBottleneck25D: React.FC = () => {
           const sy = node.y + 27;
           const p0: [number, number] = [830, sy];
           const p1: [number, number] = [900, sy];
-          const p2: [number, number] = [900, 175];
-          const p3: [number, number] = [966, 175];
+          const p2: [number, number] = [900, 159];
+          const p3: [number, number] = [966, 159];
           const pathD = `M ${p0[0]},${p0[1]} C ${p1[0]},${p1[1]} ${p2[0]},${p2[1]} ${p3[0]},${p3[1]}`;
           const [dotX, dotY] = evalCubic(p0, p1, p2, p3, easedFlow);
 
           return (
             <g key={i}>
-              {/* Node Card */}
               <rect x="672" y={node.y + 3} width="158" height="54" rx="12" fill="rgba(15, 23, 42, 0.08)" />
               <rect x="672" y={node.y} width="158" height="54" rx="12" fill="#FFFFFF" stroke={node.col} strokeWidth="1.6" />
               <rect x="672" y={node.y} width="6" height="54" rx="3" fill={node.col} />
@@ -224,13 +223,8 @@ export const BigDataBottleneck25D: React.FC = () => {
                 {node.sub}
               </text>
 
-              {/* Output Port Pin on Node */}
               <circle cx={p0[0]} cy={p0[1]} r="3.5" fill={node.col} />
-
-              {/* Faint Guide Track */}
               <path d={pathD} fill="none" stroke={node.col} strokeOpacity="0.18" strokeWidth="2.5" strokeDasharray="4 4" />
-
-              {/* Exact Progressive Animated Bezier Line (pathLength=100 guarantees exact length sync) */}
               <path
                 d={pathD}
                 pathLength={100}
@@ -241,46 +235,44 @@ export const BigDataBottleneck25D: React.FC = () => {
                 strokeDasharray="100"
                 strokeDashoffset={100 * (1 - easedFlow)}
               />
-
-              {/* Moving Dot Locked 100% onto Exact Bezier Curve Tip */}
               <circle cx={dotX} cy={dotY} r="5.2" fill={node.col} stroke="#FFFFFF" strokeWidth="1.8" />
             </g>
           );
         })}
 
         {/* Intake Hub Socket on Hybrid Box */}
-        <circle cx="966" cy="175" r="5" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.8" opacity={Math.max(0.4, easedFlow)} />
+        <circle cx="966" cy="159" r="5" fill="#EA580C" stroke="#FFFFFF" strokeWidth="1.8" opacity={Math.max(0.4, easedFlow)} />
 
         {/* Right Hybrid Core Box */}
-        <g transform="translate(970, 72)" opacity={Math.max(0.45, easedFlow)}>
-          <rect x="0" y="5" width="170" height="208" rx="16" fill="rgba(194, 65, 12, 0.14)" />
-          <rect x="0" y="0" width="170" height="208" rx="16" fill="#FFFFFF" stroke="#FB923C" strokeWidth="1.8" />
-          <rect x="14" y="14" width="142" height="26" rx="8" fill="#FFEDD5" />
-          <text x="85" y="31" textAnchor="middle" fill="#C2410C" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+        <g transform="translate(970, 56)" opacity={Math.max(0.78, easedFlow)}>
+          <rect x="0" y="5" width="174" height="206" rx="16" fill="rgba(194, 65, 12, 0.14)" />
+          <rect x="0" y="0" width="174" height="206" rx="16" fill="#FFFFFF" stroke="#FB923C" strokeWidth="1.8" />
+          <rect x="14" y="13" width="146" height="26" rx="8" fill="#FFEDD5" />
+          <text x="87" y="30" textAnchor="middle" fill="#C2410C" fontSize="11" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             BỘ PHÂN CỤM LAI
           </text>
 
-          <rect x="16" y="52" width="138" height="44" rx="10" fill="#F0F9FF" stroke="#7DD3FC" />
-          <text x="85" y="70" textAnchor="middle" fill="#0369A1" fontSize="11.5" fontWeight="800">
+          <rect x="16" y="50" width="142" height="44" rx="10" fill="#F0F9FF" stroke="#7DD3FC" />
+          <text x="87" y="68" textAnchor="middle" fill="#0369A1" fontSize="11.5" fontWeight="800">
             B1: k-means
           </text>
-          <text x="85" y="87" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
+          <text x="87" y="85" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
             Tạo cụm nhanh ban đầu
           </text>
 
-          <text x="85" y="113" textAnchor="middle" fill="#EA580C" fontSize="16" fontWeight="800">
+          <text x="87" y="111" textAnchor="middle" fill="#EA580C" fontSize="16" fontWeight="800">
             +
           </text>
 
-          <rect x="16" y="120" width="138" height="44" rx="10" fill="#ECFDF5" stroke="#6EE7B7" />
-          <text x="85" y="138" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="800">
+          <rect x="16" y="118" width="142" height="44" rx="10" fill="#ECFDF5" stroke="#6EE7B7" />
+          <text x="87" y="136" textAnchor="middle" fill="#047857" fontSize="11.5" fontWeight="800">
             B2: Hierarchical
           </text>
-          <text x="85" y="155" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
+          <text x="87" y="153" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600">
             Gom tiếp phần còn thiếu
           </text>
 
-          <text x="85" y="189" textAnchor="middle" fill="#EA580C" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+          <text x="87" y="187" textAnchor="middle" fill="#EA580C" fontSize="12" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
             Đạt F₁ = 0.90 (12 cụm)
           </text>
         </g>

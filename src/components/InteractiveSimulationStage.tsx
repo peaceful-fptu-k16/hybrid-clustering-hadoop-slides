@@ -94,7 +94,7 @@ export const InteractiveSimulationStage: React.FC<InteractiveSimulationStageProp
   };
 
   return (
-    <div className="sim-stage-frame flex flex-col overflow-hidden p-2">
+    <div className="sim-stage-frame flex shrink-0 flex-col overflow-hidden p-2">
       {/* Remotion Player Viewport */}
       <div className={`${playerHeightClass} w-full overflow-hidden rounded-xl bg-white`}>
         <Player

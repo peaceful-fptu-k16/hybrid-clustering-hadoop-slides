@@ -22,32 +22,32 @@ export const HybridPipeline25D: React.FC = () => {
         fontFamily: '"Be Vietnam Pro", system-ui, sans-serif',
       }}
     >
-      <svg viewBox="0 0 1180 355" width="100%" height="100%">
-        <text x="22" y="30" fill="#0F172A" fontSize="14.5" fontWeight="800">
+      <svg viewBox="0 0 1180 284" width="100%" height="100%">
+        <text x="18" y="24" fill="#0F172A" fontSize="14.5" fontWeight="800">
           Sơ đồ 2.5D Thuật Toán Lai 6 Bước: Cách Kết Hợp k-means + Hierarchical + HashMap
         </text>
-        <rect x="852" y="11" width="306" height="28" rx="14" fill="#FFFBEB" stroke="#FCD34D" />
-        <text x="1005" y="29" textAnchor="middle" fill="#B45309" fontSize="11.5" fontWeight="800">
+        <rect x="854" y="5" width="308" height="26" rx="13" fill="#FFFBEB" stroke="#FCD34D" />
+        <text x="1008" y="22" textAnchor="middle" fill="#B45309" fontSize="11.5" fontWeight="800">
           Chạy nối tiếp 2 thuật toán → Tổng thời gian 11 giây
         </text>
 
-        {/* Overhead 2.5D Skip-Pass Bridge (from B2 over B3 to B4) */}
+        {/* Overhead Skip-Pass Bridge */}
         <g opacity={skipBridge}>
           <path
-            d="M 300 84 C 360 36, 620 36, 684 84"
+            d="M 300 72 C 360 30, 620 30, 684 72"
             fill="none"
             stroke="#7C3AED"
             strokeWidth="2.8"
             strokeDasharray="7 5"
           />
-          <rect x="390" y="38" width="212" height="24" rx="12" fill="#7C3AED" />
-          <text x="496" y="54" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="800">
+          <rect x="390" y="31" width="212" height="22" rx="11" fill="#7C3AED" />
+          <text x="496" y="46" textAnchor="middle" fill="#FFFFFF" fontSize="10.5" fontWeight="800">
             Bỏ qua các lượt k-means đã gom
           </text>
         </g>
 
-        {/* Extruded 2.5D Pipe Rail */}
-        <rect x="90" y="170" width="990" height="14" rx="7" fill="#E2E8F0" />
+        {/* Pipe Rail */}
+        <rect x="90" y="150" width="990" height="12" rx="6" fill="#E2E8F0" />
 
         {NODES.slice(0, 5).map((n, i) => {
           const next = NODES[i + 1];
@@ -60,9 +60,9 @@ export const HybridPipeline25D: React.FC = () => {
             <line
               key={n.step}
               x1={n.x + 178}
-              y1="177"
+              y1="156"
               x2={n.x + 178 + (next.x - (n.x + 178)) * prog}
-              y2="177"
+              y2="156"
               stroke={next.col}
               strokeWidth="5"
               strokeLinecap="round"
@@ -70,64 +70,62 @@ export const HybridPipeline25D: React.FC = () => {
           );
         })}
 
-        {/* 6 Extruded 2.5D Step Modules */}
+        {/* 6 Compact Crisp Step Modules */}
         {NODES.map((n) => {
           const unlocked = frame >= n.startF;
           return (
-            <g key={n.step} transform={`translate(${n.x}, 82)`} opacity={unlocked ? 1 : 0.36}>
-              <rect x="0" y="10" width="178" height="196" rx="18" fill="rgba(15,23,42,0.08)" />
-              <rect x="0" y="5" width="178" height="196" rx="18" fill={unlocked ? n.col : '#CBD5E1'} />
+            <g key={n.step} transform={`translate(${n.x}, 70)`} opacity={unlocked ? 1 : 0.36}>
+              <rect x="0" y="4" width="178" height="174" rx="16" fill={unlocked ? n.col : '#CBD5E1'} />
               <rect
                 x="0"
                 y="0"
                 width="178"
-                height="196"
-                rx="18"
+                height="174"
+                rx="16"
                 fill={unlocked ? n.bg : '#FFFFFF'}
                 stroke={n.col}
                 strokeWidth={unlocked ? 2 : 1.3}
               />
 
-              {/* Step Keycap */}
-              <rect x="14" y="14" width="46" height="25" rx="8" fill={n.col} />
-              <text x="37" y="31" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+              <rect x="14" y="12" width="44" height="23" rx="7" fill={n.col} />
+              <text x="36" y="28" textAnchor="middle" fill="#FFFFFF" fontSize="11.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
                 {n.step}
               </text>
 
               {n.isGate && (
-                <rect x="68" y="14" width="96" height="25" rx="8" fill="#EDE9FE" stroke="#C4B5FD" />
-              )}
-              {n.isGate && (
-                <text x="116" y="30" textAnchor="middle" fill="#6D28D9" fontSize="9.5" fontWeight="800">
-                  CỔNG RẼ NHÁNH
-                </text>
+                <>
+                  <rect x="66" y="12" width="98" height="23" rx="7" fill="#EDE9FE" stroke="#C4B5FD" />
+                  <text x="115" y="27" textAnchor="middle" fill="#6D28D9" fontSize="9.5" fontWeight="800">
+                    CỔNG RẼ NHÁNH
+                  </text>
+                </>
               )}
 
               {n.warn && (
-                <rect x="68" y="14" width="96" height="25" rx="8" fill="#FFE4E6" stroke="#FDA4AF" />
-              )}
-              {n.warn && (
-                <text x="116" y="30" textAnchor="middle" fill="#BE123C" fontSize="9.5" fontWeight="800">
-                  RAM CỤC BỘ
-                </text>
+                <>
+                  <rect x="66" y="12" width="98" height="23" rx="7" fill="#FFE4E6" stroke="#FDA4AF" />
+                  <text x="115" y="27" textAnchor="middle" fill="#BE123C" fontSize="9.5" fontWeight="800">
+                    RAM CỤC BỘ
+                  </text>
+                </>
               )}
 
-              <text x="14" y="70" fill="#0F172A" fontSize="15" fontWeight="800">
+              <text x="14" y="62" fill="#0F172A" fontSize="15" fontWeight="800">
                 {n.title}
               </text>
-              <text x="14" y="92" fill="#475569" fontSize="11.5" fontWeight="600">
+              <text x="14" y="82" fill="#475569" fontSize="11.5" fontWeight="600">
                 {n.desc}
               </text>
 
-              <rect x="14" y="118" width="150" height="54" rx="12" fill="#FFFFFF" stroke={n.col} strokeOpacity="0.45" strokeWidth="1.5" />
-              <text x="89" y="150" textAnchor="middle" fill={n.col} fontSize="13.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
+              <rect x="14" y="102" width="150" height="54" rx="11" fill="#FFFFFF" stroke={n.col} strokeOpacity="0.45" strokeWidth="1.5" />
+              <text x="89" y="134" textAnchor="middle" fill={n.col} fontSize="13.5" fontFamily='"JetBrains Mono", monospace' fontWeight="800">
                 {n.metric}
               </text>
             </g>
           );
         })}
 
-        <text x="590" y="336" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
+        <text x="590" y="272" textAnchor="middle" fill="#475569" fontSize="11.5" fontWeight="700">
           Bản chất thực tế: Ghép kết quả của 2 thuật toán rồi dùng bảng băm HashMap trong Java để xóa bản ghi trùng
         </text>
       </svg>
