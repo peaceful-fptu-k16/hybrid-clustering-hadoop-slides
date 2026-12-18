@@ -260,8 +260,8 @@ export const PresenterView: React.FC = () => {
       return;
     }
 
-    const maxPx = isDesktop ? 20 : 14.5;
-    const minPx = isDesktop ? 11 : 9.5;
+    const maxPx = isDesktop ? 19.5 : 14.5;
+    const minPx = isDesktop ? 13 : 10.5;
     let best = minPx;
 
     for (let s = maxPx; s >= minPx; s -= 0.5) {
